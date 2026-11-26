@@ -14,14 +14,14 @@ country_event = {
 		}
 		civilized = no
 		neighbour = RUS
-		RUS = { money = 2000 }
+		"RUS" = { money = 2000 }
 	}
 	mean_time_to_happen = {
 		months = 24
 	}
 	option = {
 		name = "EVTOPTA1472054"
-		RUS = {
+		"RUS" = {
 			random_owned = {
 				limit = {
 					any_neighbor_province = {
@@ -62,7 +62,7 @@ province_event = {
 		any_pop = {
 			reduce_pop = 0.95
 		}
-		RUS = { money = -2000 }
+		"RUS" = { money = -2000 }
 		ai_chance = {
 			factor = 90
 		}
@@ -72,7 +72,7 @@ province_event = {
 		any_pop = {
 			reduce_pop = 0.95
 		}
-		RUS = {
+		"RUS" = {
 			money = -2000
 			badboy = 5
 			casus_belli = {

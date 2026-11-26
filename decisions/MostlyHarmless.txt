@@ -42,7 +42,7 @@ political_decisions = {
 			}
 
 			war = no
-			DEN = { 
+			"DEN" = { 
 				is_secondary_power = no 
 				is_greater_power = no
 				OR = {
@@ -59,7 +59,7 @@ political_decisions = {
 		
 		effect = {
 			set_country_flag = greenland_purchase
-			DEN = { country_event = { id=36230 days=0 } }
+			"DEN" = { country_event = { id=36230 days=0 } }
 		}
 		
 		ai_will_do = {

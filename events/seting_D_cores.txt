@@ -4,7 +4,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D01 = { exists = no }
+			"D01" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -348,7 +348,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D02 = { exists = no }
+			"D02" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -692,7 +692,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D03 = { exists = no }
+			"D03" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -1036,7 +1036,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D04 = { exists = no }
+			"D04" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -1380,7 +1380,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D05 = { exists = no }
+			"D05" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -1724,7 +1724,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D06 = { exists = no }
+			"D06" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -2068,7 +2068,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D07 = { exists = no }
+			"D07" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -2412,7 +2412,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D08 = { exists = no }
+			"D08" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -2756,7 +2756,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D09 = { exists = no }
+			"D09" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -3100,7 +3100,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D10 = { exists = no }
+			"D10" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -3444,7 +3444,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D11 = { exists = no }
+			"D11" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -3788,7 +3788,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D12 = { exists = no }
+			"D12" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -4132,7 +4132,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D13 = { exists = no }
+			"D13" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -4476,7 +4476,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D14 = { exists = no }
+			"D14" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -4820,7 +4820,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D15 = { exists = no }
+			"D15" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -5164,7 +5164,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D16 = { exists = no }
+			"D16" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -5508,7 +5508,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D17 = { exists = no }
+			"D17" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -5852,7 +5852,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D18 = { exists = no }
+			"D18" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -6196,7 +6196,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D19 = { exists = no }
+			"D19" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -6540,7 +6540,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D20 = { exists = no }
+			"D20" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -6884,7 +6884,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D21 = { exists = no }
+			"D21" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -7228,7 +7228,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D22 = { exists = no }
+			"D22" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -7572,7 +7572,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D23 = { exists = no }
+			"D23" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -7916,7 +7916,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D24 = { exists = no }
+			"D24" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -8260,7 +8260,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D25 = { exists = no }
+			"D25" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -8604,7 +8604,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D26 = { exists = no }
+			"D26" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -8948,7 +8948,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D27 = { exists = no }
+			"D27" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -9292,7 +9292,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D28 = { exists = no }
+			"D28" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -9636,7 +9636,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D29 = { exists = no }
+			"D29" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -9980,7 +9980,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D30 = { exists = no }
+			"D30" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -10324,7 +10324,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D31 = { exists = no }
+			"D31" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -10668,7 +10668,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D32 = { exists = no }
+			"D32" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -11012,7 +11012,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D33 = { exists = no }
+			"D33" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -11356,7 +11356,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D34 = { exists = no }
+			"D34" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -11700,7 +11700,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D35 = { exists = no }
+			"D35" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -12044,7 +12044,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D36 = { exists = no }
+			"D36" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -12388,7 +12388,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D37 = { exists = no }
+			"D37" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -12732,7 +12732,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D38 = { exists = no }
+			"D38" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -13076,7 +13076,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D39 = { exists = no }
+			"D39" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -13420,7 +13420,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D40 = { exists = no }
+			"D40" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -13764,7 +13764,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D41 = { exists = no }
+			"D41" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -14108,7 +14108,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D42 = { exists = no }
+			"D42" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -14452,7 +14452,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D43 = { exists = no }
+			"D43" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -14796,7 +14796,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D44 = { exists = no }
+			"D44" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -15140,7 +15140,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D45 = { exists = no }
+			"D45" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -15484,7 +15484,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D46 = { exists = no }
+			"D46" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -15828,7 +15828,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D47 = { exists = no }
+			"D47" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -16172,7 +16172,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D48 = { exists = no }
+			"D48" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -16516,7 +16516,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D49 = { exists = no }
+			"D49" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {
@@ -16860,7 +16860,7 @@ province_event = {
 	desc = "EVTDESC3XX"
 	trigger = {
 		owner = {
-			D50 = { exists = no }
+			"D50" = { exists = no }
 		}
 		controlled_by_rebels = yes
 		OR = {

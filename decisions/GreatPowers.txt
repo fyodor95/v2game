@@ -21,7 +21,7 @@ political_decisions = {
 		}
 
 		effect = {
-			EGY = {
+			"EGY" = {
 				country_event = { id=19040 days=0 }
 			}
 			add_country_modifier = {
@@ -104,21 +104,21 @@ political_decisions = {
 	}
 	annex_the_congo = {
 		potential = {
-			CNG = {
+			"CNG" = {
 				vassal_of = THIS
 			}
 			has_global_flag = congo_reform_association_active
-			CNG = { ai = yes }
+			"CNG" = { ai = yes }
 		}
 
 		allow = {
-			CNG = {
+			"CNG" = {
 				badboy = 0.24
 			}
 		}
 
 		effect = {
-			CNG = {
+			"CNG" = {
 				government = hms_government
 			}
 			inherit = CNG

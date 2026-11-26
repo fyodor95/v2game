@@ -43,7 +43,7 @@ country_event = {
 			}
 			secede_province = TPG
 		}
-		TPG = {
+		"TPG" = {
 			capital = 2221
 			any_pop = {
 				consciousness = -5
@@ -86,7 +86,7 @@ country_event = {
 			}
 			secede_province = TPG
 		}
-		TPG = {
+		"TPG" = {
 			capital = 2221
 			any_pop = {
 				consciousness = -5

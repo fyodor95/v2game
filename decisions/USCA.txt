@@ -8,7 +8,7 @@ political_decisions = {
 		} 
 
 		allow = {
-			GUA = {
+			"GUA" = {
 				all_core = {
 					owned_by = THIS
 				}

@@ -3,7 +3,7 @@ political_decisions = {
 		potential = {
 			tag = BEL
 			exists = CNG
-			CNG = {
+			"CNG" = {
 				vassal_of = THIS
 			}
 			NOT = {

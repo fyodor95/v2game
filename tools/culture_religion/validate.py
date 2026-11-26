@@ -10,6 +10,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.chronology_import.validate_core_events import reconstruct_map, read, one, scalar, block, signature, expected_trigger
 from tools.vic2test.scripts import parse
+from tools.country_scope_quotes.audit import country_tags, unquoted_scopes
 
 def population_pairs(root):
     result = Counter()
@@ -83,13 +84,16 @@ def first_trigger(row, tag, countries):
         if countries[tag]['civilized']: owner.children.insert(0, scalar('civilized', 'yes'))
     return result
 
-def canonical(nodes):
-    return tuple(sorted((n.key[1:-1] if n.key in ('"PHI"','"PAN"') else n.key, n.value or '', canonical(n.children)) for n in nodes))
+def canonical(nodes, tags):
+    return tuple(sorted((n.key[1:-1] if n.value is None and n.key.startswith('"') and n.key.endswith('"') and
+                         n.key[1:-1] in tags else n.key, n.value or '', canonical(n.children, tags)) for n in nodes))
 
 def validate(root):
     model = build_model(root)
+    tags = {tag.decode('ascii') for tag in country_tags(root)}
+    quoting = unquoted_scopes(root)
     expected = {(r['culture'], r['religion'], t): r for r in model['rows'] for t in r['first']}
-    seen, spread_seen, ids, errors = Counter(), Counter(), set(), []
+    seen, spread_seen, ids, errors = Counter(), Counter(), set(), list(quoting['errors'])
     loc = Counter(line.split(';', 1)[0] for line in read(root / 'localisation/adding_cores.csv').splitlines())
     loc_values={line.split(';',2)[0]:line.split(';',2)[1] for line in read(root / 'localisation/adding_cores.csv').splitlines() if ';' in line}
     for event in parse(read(root / 'events/adding_cores.txt')):
@@ -97,10 +101,6 @@ def validate(root):
         try:
             assert event.key=='province_event', 'Требуется провинциальное событие'
             body = event.children; event_id = one(body, 'id').value
-            pending=list(body)
-            while pending:
-                node=pending.pop();pending.extend(node.children)
-                assert not (node.children and node.key in ('PHI','PAN')), 'Зарезервированный тэг страны должен быть в кавычках'
             assert Counter(n.key for n in body)==Counter({k:1 for k in ('id','title','desc','trigger','mean_time_to_happen','option')}), 'Изменено расписание или структура события'
             assert one(body,'title').value=='EVTNAME'+event_id and one(body,'desc').value=='EVTDESC'+event_id, 'Неверные ссылки title/desc'
             assert event_id not in ids, 'Повторный ID'
@@ -115,20 +115,20 @@ def validate(root):
                 key = culture, religion, tag
                 assert key in expected, f'Лишняя первая корка {key}'
                 seen[key] += 1; row = expected[key]
-                assert canonical(trigger) == canonical(first_trigger(row, tag, model['countries'])), 'Условия первой корки'
+                assert canonical(trigger, tags) == canonical(first_trigger(row, tag, model['countries']), tags), 'Условия первой корки'
                 assert signature(one(effects, 'limit').children) == signature(trigger), 'Неполный guard'
                 required = [block('limit', *trigger), scalar('add_core', tag)]
                 if tag == row['dynamic_fallback']:
                     required.append(block('owner', block(tag, scalar('primary_culture', culture), scalar('religion', religion))))
-                assert canonical(effects) == canonical(required), 'Культура/религия/эффекты Д-тэга'
+                assert canonical(effects, tags) == canonical(required, tags), 'Культура/религия/эффекты Д-тэга'
                 assert len(option) == 2 and option[0].key == 'name', 'Эффекты вне guard'
                 months = 4 * len(row['first'])
             else:
                 culture = one(one(trigger, 'any_pop').children, 'has_pop_culture').value; key = culture, tag
                 assert key in model['spread'], f'Лишнее распространение {key}'
                 spread_seen[key] += 1
-                assert canonical(trigger) == canonical(expected_trigger(dict(culture=culture), tag, False)), 'Условия распространения'
-                assert canonical([n for n in option if n.key != 'name']) == canonical([scalar('add_core', tag)]), 'Эффекты распространения'
+                assert canonical(trigger, tags) == canonical(expected_trigger(dict(culture=culture), tag, False), tags), 'Условия распространения'
+                assert canonical([n for n in option if n.key != 'name'], tags) == canonical([scalar('add_core', tag)], tags), 'Эффекты распространения'
                 months = 4
             mtth = one(body, 'mean_time_to_happen').children
             assert len(mtth) == 1 and Decimal(one(mtth, 'months').value) == months, 'Нормировка MTTH'
@@ -138,7 +138,8 @@ def validate(root):
             errors.append(f'{event_id}: {error}')
     errors += [f'Первая корка {key}: {seen[key]}' for key in expected if seen[key] != 1]
     errors += [f'Распространение {key}: {spread_seen[key]}' for key in model['spread'] if spread_seen[key] != 1]
-    return dict(ok=not errors, errors=errors, pair_count=len(model['rows']), first_count=sum(seen.values()),
+    return dict(ok=not errors, errors=errors, quoting={key:value for key,value in quoting.items() if key != 'errors'},
+                pair_count=len(model['rows']), first_count=sum(seen.values()),
                 spread_count=sum(spread_seen.values()), expected_first=len(expected), expected_spread=len(model['spread']),
                 dynamic_assignments=sum(bool(r['dynamic_fallback']) for r in model['rows']),
                 denominators={r['culture'] + '/' + r['religion']: len(r['first']) for r in model['rows']})

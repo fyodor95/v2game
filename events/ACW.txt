@@ -21,7 +21,7 @@ country_event = {
 	
 	immediate = { clr_country_flag = the_slavery_debate }
 	immediate = {
-		CSA = {
+		"CSA" = {
 			set_country_flag = the_slavery_debate
 		}
 	}
@@ -75,7 +75,7 @@ country_event = {
 			}
 			secede_province = CSA
 		}
-		CSA = {
+		"CSA" = {
 			capital = 211
 			leadership = 80
 		}
@@ -119,14 +119,14 @@ country_event = {
 			}
 			secede_province = CSA
 		}
-		CSA = {
+		"CSA" = {
 			capital = 211
 			leadership = 80
 		}
 		capital = 220
 		
 		change_tag_no_core_switch = CSA
-		USA = {
+		"USA" = {
 			war = {
 				target = CSA
 				attacker_goal = {

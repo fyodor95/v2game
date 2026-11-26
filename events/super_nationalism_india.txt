@@ -6,7 +6,7 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = "EVTOPTA11101"
-		HND = { inherit = THIS }
+		"HND" = { inherit = THIS }
 	}
 }
 country_event = {
@@ -16,7 +16,7 @@ country_event = {
 	picture = "Rebellion"
 	trigger = {
 		tag = ENG
-		HND = { exists = no }
+		"HND" = { exists = no }
 		any_owned_province = { is_core = HND }
 		NOT = {
 			any_owned_province = {
@@ -87,7 +87,7 @@ country_event = {
 			limit = { is_core = HND }
 			secede_province = HND
 		}
-		HND = {
+		"HND" = {
 			add_accepted_culture = union
 			any_pop = {
 				limit = {

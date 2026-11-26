@@ -13,7 +13,7 @@ political_decisions = {
 					who = ENG
 					value = 100
 				}
-				ENG = { 
+				"ENG" = { 
 					diplomatic_influence = {
 						who = THIS
 						value = 50
@@ -49,19 +49,19 @@ political_decisions = {
 					value = 20
 				}
 			}
-			ENG = {
+			"ENG" = {
 				relation = {
 					who = THIS
 					value = 150
 				}
 			}
-			FRA = {
+			"FRA" = {
 				relation = {
 					who = THIS
 					value = 150
 				}
 			}
-			BEL = {
+			"BEL" = {
 				relation = {
 					who = THIS
 					value = 25

@@ -12,7 +12,7 @@ country_event = {
 	}
 	option = {
 		name = "10000"
-		ENG = {
+		"ENG" = {
 			random_owned = {
 				limit = {
 					continent = north_america

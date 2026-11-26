@@ -25,7 +25,7 @@ political_decisions = {
 					NOT = {
 						exists = SGF
 					}
-					GER = {
+					"GER" = {
 						all_core = {
 							OR = {
 								owned_by = THIS
@@ -46,7 +46,7 @@ political_decisions = {
 				}
 				AND = {
 					exists = SGF
-					SGF = {
+					"SGF" = {
 						is_vassal = no
 						in_sphere = THIS
 					}
@@ -97,7 +97,7 @@ political_decisions = {
 		}	
 		allow = {
 			war = no
-			GER = {
+			"GER" = {
 				all_core = {
 					OR = {
 						OR = {
@@ -179,7 +179,7 @@ political_decisions = {
 					NOT = {
 						exists = NGF
 					}
-					GER = {
+					"GER" = {
 						all_core = {
 							OR = {
 								owned_by = THIS
@@ -195,7 +195,7 @@ political_decisions = {
 				}
 				AND = {
 					exists = NGF
-					NGF = {
+					"NGF" = {
 						is_vassal = no
 						in_sphere = THIS
 					}
@@ -305,7 +305,7 @@ political_decisions = {
 			is_greater_power = yes
 			prestige = 45
 			war = no
-			GER = {
+			"GER" = {
 				all_core = {
 					OR = {
 						owned_by = THIS
@@ -352,7 +352,7 @@ political_decisions = {
 			is_greater_power = yes
 			prestige = 45
 			war = no
-			ITA = {
+			"ITA" = {
 				all_core = {
 					OR = {
 						owned_by = THIS
@@ -402,7 +402,7 @@ political_decisions = {
 			is_greater_power = yes
 			prestige = 45
 			war = no
-			SCA = {
+			"SCA" = {
 				all_core = {
 					OR = {
 						owned_by = THIS
@@ -557,7 +557,7 @@ political_decisions = {
 		allow = {
 			war = no
 			is_greater_power = yes
-			GCO = {
+			"GCO" = {
 				all_core = {
 					owner = {
 						OR = {
@@ -624,11 +624,11 @@ unite_moldavia_wallachia = {
 				state_n_government = 1
 				is_vassal = no
 			}
-			WAL = {
+			"WAL" = {
 				war = no
 				is_vassal = no
 			}
-			MOL = {
+			"MOL" = {
 				war = no
 				is_vassal = no
 			}
@@ -669,7 +669,7 @@ unite_moldavia_wallachia = {
 
 		allow = {
 			war = no
-			SER = {
+			"SER" = {
 				OR = {
 					AND = {
 						exists = yes
@@ -691,7 +691,7 @@ unite_moldavia_wallachia = {
 					}
 				}
 			}
-			BOS = {
+			"BOS" = {
 				OR = {
 					AND = {
 						exists = yes
@@ -713,7 +713,7 @@ unite_moldavia_wallachia = {
 					}
 				}
 			}
-			CRO = {
+			"CRO" = {
 				OR = {
 					AND = {
 						exists = yes
@@ -741,11 +741,11 @@ unite_moldavia_wallachia = {
 			set_global_flag = yugoslavia_formed
 			prestige = 20
 			all_core = { add_core = YUG }
-			SER = { all_core = { add_core = YUG } }
-			MON = { all_core = { add_core = YUG } }
-			CRO = { all_core = { add_core = YUG } }
-			BOS = { all_core = { add_core = YUG } }
-			SLO = { all_core = { add_core = YUG } }
+			"SER" = { all_core = { add_core = YUG } }
+			"MON" = { all_core = { add_core = YUG } }
+			"CRO" = { all_core = { add_core = YUG } }
+			"BOS" = { all_core = { add_core = YUG } }
+			"SLO" = { all_core = { add_core = YUG } }
 			add_accepted_culture = serb
 			add_accepted_culture = bosniak
 			add_accepted_culture = croat
@@ -798,7 +798,7 @@ unite_moldavia_wallachia = {
 			NOT = { has_global_flag = australia_was_formed }
 			NOT = { tag = SOV }
 			NOT = { tag = NZL }
-			AST = { exists = no }
+			"AST" = { exists = no }
 			capital_scope = {
 				AND = {
 					continent = oceania
@@ -947,7 +947,7 @@ unite_moldavia_wallachia = {
 	form_New_Zeland = {
 		potential = {
 			NOT = { tag = SOV }
-			NZL = { exists = no }
+			"NZL" = { exists = no }
 			NOT = { tag = AST }
 			capital_scope = { continent = oceania }
 		}
@@ -990,7 +990,7 @@ unite_moldavia_wallachia = {
 	form_South_Africa = {
 		potential = {
 			NOT = { tag = SOV }
-			SAF = { exists = no }
+			"SAF" = { exists = no }
 			capital_scope = { continent = africa }
 			OR = {
 				TRN_2108 = {
@@ -1109,7 +1109,7 @@ unite_moldavia_wallachia = {
 	form_Kyrgizia = {
 		potential = {
 			tag = KOK
-			KYR = { exists = no }
+			"KYR" = { exists = no }
 		}
 
 		allow = {

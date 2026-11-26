@@ -26,7 +26,7 @@ political_decisions = {
 		
 		effect = {
 			prestige = 5
-			FRA = {
+			"FRA" = {
 				country_event = { id=19200 days=0 }
 			}
 			set_country_flag = ems_dispatch_sent
@@ -116,7 +116,7 @@ political_decisions = {
 				tag = PRU
 			}
 			exists = FRA
-			FRA = {
+			"FRA" = {
 				has_country_flag = crisis_on_the_rhine
 			}
 			NOT = {

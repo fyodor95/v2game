@@ -3,7 +3,7 @@ political_decisions = {
 	form_USSR = {
 
 		potential = {
-			SOV = { exists = no }
+			"SOV" = { exists = no }
 			government = proletarian_dictatorship
 			war = no
 		}
@@ -95,7 +95,7 @@ political_decisions = {
 		}
 		effect = {
 			set_country_flag = we_have_request_USSR
-			SOV = { 
+			"SOV" = { 
 				country_event = { id=95507 days=0 }
 			}
 			# change_tag_no_core_switch = SOV

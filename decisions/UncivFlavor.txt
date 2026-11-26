@@ -15,7 +15,7 @@ political_decisions = {
 			}
 		}
 		effect = {
-			USA = {
+			"USA" = {
 				country_event = { id=13350 days=0 }
 			}
 			set_country_flag = sent_an_elephant_to_america
@@ -26,7 +26,7 @@ political_decisions = {
 			NOT = {
 				tag = CHI
 			}
-			CHI = {
+			"CHI" = {
 				owns = 1612
 			}
 			civilized = yes
@@ -42,7 +42,7 @@ political_decisions = {
 		}
 		effect = {
 			badboy = 3
-			CHI = {
+			"CHI" = {
 				country_event = { id=13355 days=0 }
 			}
 			set_global_flag = summer_palace_torched
@@ -242,7 +242,7 @@ political_decisions = {
 		}
 		
 		effect = {
-			IRQ = {
+			"IRQ" = {
 				all_core = {
 					add_core = BAB
 				}

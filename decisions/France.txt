@@ -7,11 +7,11 @@ political_decisions = {
 			tag = FRA
 			exists = FRA
 			exists = USA
-			USA = {
+			"USA" = {
 				government = democracy
 				owns = 232
 			}
-			FRA = {
+			"FRA" = {
 				OR = {
 					government = hms_government
 					government = democracy
@@ -29,7 +29,7 @@ political_decisions = {
 			any_pop = {
 				militancy = -0.5
 			}
-			USA = {
+			"USA" = {
 				country_event = { id=19300 days=0 }
 			}
 		}
@@ -70,7 +70,7 @@ political_decisions = {
 		potential = {
 			tag = FRA
 			exists = JAP
-			JAP = {
+			"JAP" = {
 				civilized = no
 			}
 			NOT = {
@@ -91,7 +91,7 @@ political_decisions = {
 				who = JAP
 				value = 40
 			}
-			JAP = {
+			"JAP" = {
 				years_of_research = 0.1
 			}
 			prestige = 20
@@ -130,7 +130,7 @@ political_decisions = {
 		allow = {
 			is_greater_power = yes
 			ideological_thought = 1
-			MAD = {
+			"MAD" = {
 				civilized = no
 				OR = {
 					in_sphere = FRA
@@ -152,7 +152,7 @@ political_decisions = {
 		potential = {
 			OR = {
 				has_country_flag = lambert_has_been_chartered
-				MAD = {
+				"MAD" = {
 					in_sphere = FRA
 					civilized = no
 			}
@@ -161,12 +161,12 @@ political_decisions = {
 				has_country_flag = merina_monarchy_is_over
 			}
 			exists = MAD
-			MAD = {AI = yes}
+			"MAD" = {AI = yes}
 			tag = FRA
 		}
 		
 		allow = {
-			MAD = {
+			"MAD" = {
 				in_sphere = FRA
 				civilized = no
 				war = no
@@ -208,7 +208,7 @@ political_decisions = {
 		potential = {
 			tag = FRA
 			exists = PRU
-			PRU = {
+			"PRU" = {
 				owns = 572
 				owns = 575
 			}

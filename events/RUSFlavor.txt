@@ -267,7 +267,7 @@ country_event = {
 		NOT = {
 			year = 1858
 			war_with = JAP
-			JAP = {
+			"JAP" = {
 				part_of_sphere = no
 				is_independant = yes
 			}
@@ -349,7 +349,7 @@ country_event = {
 	
 	option = {
 		name = "EVTOPTA32509"
-		USA = {
+		"USA" = {
 			country_event = { id=32510 days=0 }
 		}
 		USA_1 = {
@@ -371,7 +371,7 @@ country_event = {
 	
 	option = {
 		name = "EVTOPTB32509"
-		USA = {
+		"USA" = {
 			set_country_flag = you_did_try
 			country_event = { id=32511 days=0 }
 		}
@@ -396,7 +396,7 @@ country_event = {
 		any_pop = {
 				consciousness = -1
 		}
-		RUS = {
+		"RUS" = {
 			money = 72000
 		}
 	}

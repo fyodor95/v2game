@@ -5,7 +5,7 @@ political_decisions = {
         potential = {
             is_greater_power = yes
             exists = KRA
-            KRA = {
+            "KRA" = {
                 neighbour = THIS
                 in_sphere = THIS
 				NOT = {
@@ -16,7 +16,7 @@ political_decisions = {
         
         allow = {
             war = no
-			KRA = {
+			"KRA" = {
 				war = no
 			}
             703 = {    #Krakow
@@ -65,21 +65,21 @@ political_decisions = {
 			owns = 1088
 			owns = 1089
 			owns = 1082
-			JAP = {
+			"JAP" = {
 				civilized = yes
 			}
 		}
 		
 		allow = {
 			war = no
-			JAP = {
+			"JAP" = {
 				war = no
 			}
 		}
 		
 		effect = {
 			badboy = -10
-			JAP = {
+			"JAP" = {
 				country_event = { id=95509 days=0 }
 			}
 			set_country_flag = you_did_try_japo
@@ -90,7 +90,7 @@ political_decisions = {
             modifier = {
 				factor = 0
 				NOT = {
-					JAP = {
+					"JAP" = {
 						rank = 4
 					}
 				}
@@ -110,7 +110,7 @@ political_decisions = {
 			NOT = {
 				exists = KOR
 			}
-			RUS = {
+			"RUS" = {
 				NOT = {
 					rank = 7
 				}
@@ -132,7 +132,7 @@ political_decisions = {
 			steel_breech_loaded_artillery = 1
 			army_risk_management = 1
 			OR = {
-				RUS = {
+				"RUS" = {
 					NOT = {
 						military_directionism = 1
 					}

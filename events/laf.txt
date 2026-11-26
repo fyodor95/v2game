@@ -5,7 +5,7 @@ country_event = {
 	picture = "greatpowers"
 	trigger = {
 		NOT = { has_global_flag = LAF_cores_seted }
-		LAF = { exists = no }
+		"LAF" = { exists = no }
 		rank = 32
 		NOT = { rank = 31 }
 		AI = yes
@@ -16,66 +16,66 @@ country_event = {
 		modifier = {
 			factor = 0.5
 			OR = {
-				BRZ = {
+				"BRZ" = {
 					rank = 16
 					capital_scope = { continent = south_america }
 				}
-				CLM = {
+				"CLM" = {
 					rank = 16
 					capital_scope = { continent = south_america }
 				}
-				BOL = {
+				"BOL" = {
 					rank = 16
 					capital_scope = { continent = south_america }
 				}
-				ARG = {
+				"ARG" = {
 					rank = 16
 					capital_scope = { continent = south_america }
 				}
-				PEU = {
+				"PEU" = {
 					rank = 16
 					capital_scope = { continent = south_america }
 				}
-				GCO = {
+				"GCO" = {
 					rank = 16
 					capital_scope = { continent = south_america }
 				}
-				BRZ = {
+				"BRZ" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 16
 						capital_scope = { continent = south_america }
 					}
 				}
-				CLM = {
+				"CLM" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 16
 						capital_scope = { continent = south_america }
 					}
 				}
-				BOL = {
+				"BOL" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 16
 						capital_scope = { continent = south_america }
 					}
 				}
-				ARG = {
+				"ARG" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 16
 						capital_scope = { continent = south_america }
 					}
 				}
-				PEU = {
+				"PEU" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 16
 						capital_scope = { continent = south_america }
 					}
 				}
-				GCO = {
+				"GCO" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 16
@@ -87,66 +87,66 @@ country_event = {
 		modifier = {
 			factor = 0.3
 			OR = {
-				BRZ = {
+				"BRZ" = {
 					rank = 8
 					capital_scope = { continent = south_america }
 				}
-				CLM = {
+				"CLM" = {
 					rank = 8
 					capital_scope = { continent = south_america }
 				}
-				BOL = {
+				"BOL" = {
 					rank = 8
 					capital_scope = { continent = south_america }
 				}
-				ARG = {
+				"ARG" = {
 					rank = 8
 					capital_scope = { continent = south_america }
 				}
-				PEU = {
+				"PEU" = {
 					rank = 8
 					capital_scope = { continent = south_america }
 				}
-				GCO = {
+				"GCO" = {
 					rank = 8
 					capital_scope = { continent = south_america }
 				}
-				BRZ = {
+				"BRZ" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 8
 						capital_scope = { continent = south_america }
 					}
 				}
-				CLM = {
+				"CLM" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 8
 						capital_scope = { continent = south_america }
 					}
 				}
-				BOL = {
+				"BOL" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 8
 						capital_scope = { continent = south_america }
 					}
 				}
-				ARG = {
+				"ARG" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 8
 						capital_scope = { continent = south_america }
 					}
 				}
-				PEU = {
+				"PEU" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 8
 						capital_scope = { continent = south_america }
 					}
 				}
-				GCO = {
+				"GCO" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 8
@@ -158,66 +158,66 @@ country_event = {
 		modifier = {
 			factor = 0.3
 			OR = {
-				BRZ = {
+				"BRZ" = {
 					rank = 4
 					capital_scope = { continent = south_america }
 				}
-				CLM = {
+				"CLM" = {
 					rank = 4
 					capital_scope = { continent = south_america }
 				}
-				BOL = {
+				"BOL" = {
 					rank = 4
 					capital_scope = { continent = south_america }
 				}
-				ARG = {
+				"ARG" = {
 					rank = 4
 					capital_scope = { continent = south_america }
 				}
-				PEU = {
+				"PEU" = {
 					rank = 4
 					capital_scope = { continent = south_america }
 				}
-				GCO = {
+				"GCO" = {
 					rank = 4
 					capital_scope = { continent = south_america }
 				}
-				BRZ = {
+				"BRZ" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 4
 						capital_scope = { continent = south_america }
 					}
 				}
-				CLM = {
+				"CLM" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 4
 						capital_scope = { continent = south_america }
 					}
 				}
-				BOL = {
+				"BOL" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 4
 						capital_scope = { continent = south_america }
 					}
 				}
-				ARG = {
+				"ARG" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 4
 						capital_scope = { continent = south_america }
 					}
 				}
-				PEU = {
+				"PEU" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 4
 						capital_scope = { continent = south_america }
 					}
 				}
-				GCO = {
+				"GCO" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 4
@@ -229,66 +229,66 @@ country_event = {
 		modifier = {
 			factor = 0.3
 			OR = {
-				BRZ = {
+				"BRZ" = {
 					rank = 2
 					capital_scope = { continent = south_america }
 				}
-				CLM = {
+				"CLM" = {
 					rank = 2
 					capital_scope = { continent = south_america }
 				}
-				BOL = {
+				"BOL" = {
 					rank = 2
 					capital_scope = { continent = south_america }
 				}
-				ARG = {
+				"ARG" = {
 					rank = 2
 					capital_scope = { continent = south_america }
 				}
-				PEU = {
+				"PEU" = {
 					rank = 2
 					capital_scope = { continent = south_america }
 				}
-				GCO = {
+				"GCO" = {
 					rank = 2
 					capital_scope = { continent = south_america }
 				}
-				BRZ = {
+				"BRZ" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 2
 						capital_scope = { continent = south_america }
 					}
 				}
-				CLM = {
+				"CLM" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 2
 						capital_scope = { continent = south_america }
 					}
 				}
-				BOL = {
+				"BOL" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 2
 						capital_scope = { continent = south_america }
 					}
 				}
-				ARG = {
+				"ARG" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 2
 						capital_scope = { continent = south_america }
 					}
 				}
-				PEU = {
+				"PEU" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 2
 						capital_scope = { continent = south_america }
 					}
 				}
-				GCO = {
+				"GCO" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 2
@@ -300,66 +300,66 @@ country_event = {
 		modifier = {
 			factor = 0.3
 			OR = {
-				BRZ = {
+				"BRZ" = {
 					rank = 1
 					capital_scope = { continent = south_america }
 				}
-				CLM = {
+				"CLM" = {
 					rank = 1
 					capital_scope = { continent = south_america }
 				}
-				BOL = {
+				"BOL" = {
 					rank = 1
 					capital_scope = { continent = south_america }
 				}
-				ARG = {
+				"ARG" = {
 					rank = 1
 					capital_scope = { continent = south_america }
 				}
-				PEU = {
+				"PEU" = {
 					rank = 1
 					capital_scope = { continent = south_america }
 				}
-				GCO = {
+				"GCO" = {
 					rank = 1
 					capital_scope = { continent = south_america }
 				}
-				BRZ = {
+				"BRZ" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 1
 						capital_scope = { continent = south_america }
 					}
 				}
-				CLM = {
+				"CLM" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 1
 						capital_scope = { continent = south_america }
 					}
 				}
-				BOL = {
+				"BOL" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 1
 						capital_scope = { continent = south_america }
 					}
 				}
-				ARG = {
+				"ARG" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 1
 						capital_scope = { continent = south_america }
 					}
 				}
-				PEU = {
+				"PEU" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 1
 						capital_scope = { continent = south_america }
 					}
 				}
-				GCO = {
+				"GCO" = {
 					exists = yes
 					any_neighbor_country = {
 						rank = 1

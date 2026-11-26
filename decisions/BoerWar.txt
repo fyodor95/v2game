@@ -22,7 +22,7 @@ political_decisions = {
 					duration = 3650
 				}
 			}
-			ENG = {
+			"ENG" = {
 				any_owned = {
 					limit = {	
 						has_pop_culture = boer

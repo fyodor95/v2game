@@ -17,7 +17,7 @@ political_decisions = {
 			owns = 465
 			owns = 466
 			owns = 472
-			FRA = {
+			"FRA" = {
 				exists = yes
 				is_greater_power = yes
 			}

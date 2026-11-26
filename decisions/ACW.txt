@@ -11,7 +11,7 @@ political_decisions = {
 		}
 		allow = {
 			war = no
-			USA = {
+			"USA" = {
 				war = no
 			}
 		NOT = {
@@ -23,13 +23,13 @@ political_decisions = {
 			}
 			OR = {
 				AND = {
-					USA = {
+					"USA" = {
 						slavery = yes_slavery
 					}
 					slavery = yes_slavery
 				}
 				AND = {
-					USA = {
+					"USA" = {
 						slavery = no_slavery
 					}
 					slavery = no_slavery
@@ -38,7 +38,7 @@ political_decisions = {
 		}
 		effect = {
 		set_country_flag = usstatehood_we_have_applied
-			USA = {
+			"USA" = {
 				country_event = { id=16400 days=0 }
 			}
 		}
@@ -212,13 +212,13 @@ political_decisions = {
 		}
 		
 		allow = {
-			CSA = {
+			"CSA" = {
 				blockade = 0.8
 			}
 		}
 		
 		effect = {
-			CSA = {
+			"CSA" = {
 				add_country_modifier = {
 					name = anaconda_plan
 					duration = -1
@@ -259,7 +259,7 @@ political_decisions = {
 					reduce_pop = 0.90
 				}
 			}
-			CSA = {
+			"CSA" = {
 				war_exhaustion = 4
 			}
 		}
@@ -283,7 +283,7 @@ political_decisions = {
 		}
 		allow = {
 			OR = {
-				CSA = {
+				"CSA" = {
 					national_provinces_occupied = 0.40
 				}
 				NOT = {
@@ -724,7 +724,7 @@ political_decisions = {
 			exists = HAW
 			tag = USA
 			is_sphere_leader_of = HAW
-			HAW = { ai = yes }
+			"HAW" = { ai = yes }
 		}
 		
 		allow = {
@@ -753,7 +753,7 @@ political_decisions = {
 				has_country_flag = you_did_try
 			}
 			tag = USA
-			RUS = {
+			"RUS" = {
 				OR = {
 					owns = 1
 					owns = 2
@@ -774,7 +774,7 @@ political_decisions = {
 		}
 		
 		effect = {
-			RUS = {
+			"RUS" = {
 				country_event = { id=32509 days=0 }
 			}
 			set_country_flag = you_did_try

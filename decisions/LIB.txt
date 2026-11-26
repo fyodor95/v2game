@@ -11,14 +11,14 @@ political_decisions = {
     		allow = { 
 				war = no
 				vassal_of = USA 
-				USA = {
+				"USA" = {
 					state_n_government = 1
 					money = 5000
 				}
     		}
 
     		effect = {
-        		USA = {
+        		"USA" = {
 		    		diplomatic_influence = { 
 					who = LIB 
 					value = 300   # So Liberia can be liberated but still fall under US protection/exploitation

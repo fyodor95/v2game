@@ -336,7 +336,7 @@ country_event = {
 	
 	option = {
 		name = "EVTOPTA95509"
-		RUS = {
+		"RUS" = {
 			country_event = { id=95510 days=0 }
 		}
 		ai_chance = {
@@ -350,7 +350,7 @@ country_event = {
 			who = RUS
 			value = -100
 		}
-		RUS = {
+		"RUS" = {
 			country_event = { id=95511 days=0 }
 		}
 		ai_chance = {
@@ -427,7 +427,7 @@ country_event = {
 	
 	option = {
 		name = "Ничего не поделаешь"
-		SOV = {
+		"SOV" = {
 			diplomatic_influence = {
 				who = THIS
 				value = 300
@@ -489,7 +489,7 @@ country_event = {
 
 	trigger = {
 		tag = KUK
-		HUN = {
+		"HUN" = {
 			exists = yes
 			is_vassal = no
 		}

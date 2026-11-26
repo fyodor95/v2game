@@ -1074,7 +1074,7 @@ country_event = {
 	option = {
 		name = "EVTOPTA36230"
 		money = 4000
-		JAN = {
+		"JAN" = {
 			country_event = { id=36231 days=0 }
 			primary_culture = polar_bears
 			add_accepted_culture = norwegian
@@ -1089,7 +1089,7 @@ country_event = {
 	
 	option = {
 		name = "EVTOPTB36230"
-		JAN = {
+		"JAN" = {
 			country_event = { id=36232 days=0 }
 		}
 		ai_chance = { factor = 0 }

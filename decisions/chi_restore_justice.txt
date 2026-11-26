@@ -50,43 +50,43 @@ chi_restore_justice = {
 				OR = {
 					AND = {
 						tag = GXI
-						CHI = {
+						"CHI" = {
 							is_our_vassal = GXI
 						}
 					}
 					AND = {
 						tag = MCK
-						CHI = {
+						"CHI" = {
 							is_our_vassal = MCK
 						}
 					}
 					AND = {
 						tag = XBI
-						CHI = {
+						"CHI" = {
 							is_our_vassal = XBI
 						}
 					}
 					AND = {
 						tag = YNN
-						CHI = {
+						"CHI" = {
 							is_our_vassal = YNN
 						}
 					}
 					AND = {
 						tag = XIN
-						CHI = {
+						"CHI" = {
 							is_our_vassal = XIN
 						}
 					}
 					AND = {
 						tag = MGL
-						CHI = {
+						"CHI" = {
 							is_our_vassal = MGL
 						}
 					}
 					AND = {
 						tag = TIB
-						CHI = {
+						"CHI" = {
 							is_our_vassal = TIB
 						}
 					}

@@ -1980,7 +1980,7 @@ country_event = {
 	picture = "Rebellion"
 
 	trigger = {
-		ENG = {
+		"ENG" = {
 			NOT = {
 				has_country_flag = empress_of_india
 			}
@@ -2050,7 +2050,7 @@ country_event = {
 			militancy = 4
 			consciousness = 1
 		}
-		ENG = {
+		"ENG" = {
 			country_event = { id=13358 days=0 }
 		}
 	}

@@ -30,7 +30,7 @@ political_decisions = {
 		}
 		allow = {
 			war = no
-			HND = { exists = no }
+			"HND" = { exists = no }
 			any_owned_province = { is_core = HND }
 		}
 		effect = {
@@ -66,7 +66,7 @@ political_decisions = {
 				limit = { is_core = HND }
 				secede_province = HND
 			}
-			HND = {
+			"HND" = {
 				add_accepted_culture = union
 				any_pop = {
 					limit = {
@@ -231,10 +231,10 @@ political_decisions = {
 	ionian_islands_question = {
 		potential = {
 			tag = ENG
-			ION = {
+			"ION" = {
 				vassal_of = ENG
 			}
-			ION = { ai = yes }
+			"ION" = { ai = yes }
 			NOT = {
 				truce_with = GRE
 			}			
@@ -256,7 +256,7 @@ political_decisions = {
 			}
 			prestige = 10
 			badboy = -4
-			GRE = {
+			"GRE" = {
 				inherit = ION
 			}
 		}

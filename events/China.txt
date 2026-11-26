@@ -147,7 +147,7 @@ country_event = {
 			}
 			country_event = { id=90902 days=0 }
 		}
-		CHI = {
+		"CHI" = {
 			country_event = { id=90904 days=0 }
 		}
 		prestige = 10

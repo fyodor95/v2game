@@ -96,7 +96,7 @@ political_decisions = {
 			owns = 958
 			phenomenalism = 1
 			exists = GER
-			GER = {
+			"GER" = {
 				owns = 570
 			}
 		}
@@ -126,7 +126,7 @@ political_decisions = {
 				has_country_flag = eastern_christians_up_in_here_yall
 			}
 			exists = TUR
-			TUR = {
+			"TUR" = {
 				government = absolute_monarchy
 				is_greater_power = no
 			}
@@ -139,7 +139,7 @@ political_decisions = {
 					value = 0
 				}
 			}
-			TUR = {
+			"TUR" = {
 				average_militancy = 3
 			}
 		}
@@ -211,7 +211,7 @@ political_decisions = {
 			AND = {
 				NOT = { owns = 339 } # Viipuri
 				NOT = {
-					FIN = {
+					"FIN" = {
 						owns = 339
 						is_substate = yes
 					}
@@ -249,7 +249,7 @@ political_decisions = {
 		
 		allow = {
 			NOT = {
-				SER = {
+				"SER" = {
 					any_core = {
 						NOT = { owned_by = RUS }
 					}
@@ -281,7 +281,7 @@ political_decisions = {
 		
 		allow = {
 			NOT = {
-				ROM = {
+				"ROM" = {
 					any_core = {
 						NOT = { owned_by = RUS }
 					}
@@ -313,7 +313,7 @@ political_decisions = {
 		
 		allow = {
 			NOT = {
-				BUL = {
+				"BUL" = {
 					any_core = {
 						NOT = { owned_by = RUS }
 					}
