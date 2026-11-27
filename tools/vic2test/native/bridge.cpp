@@ -641,8 +641,20 @@ static const EventCheckTriggerType eventCheckTypes[] = {
     { 0xA301C8, 0x4BDE30, "is_core", false },
     { 0xA30C80, 0x4D4000, "tag", false },
     { 0xA31C40, 0x4ECA90, "civilized", false },
-    { 0xA31F88, 0x4F1320, "pop_majority_religion", false },
-    { 0xE3B3CC, 0x033BC0, "country_religion", false, true }
+    { 0xA31F88, 0x4F1320, "pop_majority_religion", false }
+};
+struct CountryReligionLayout {
+    EventCheckTriggerType type;
+    DWORD lookup, tooltip;
+    DWORD evaluateTargets[3], lookupTargets[1];
+};
+// Обе сборки имеют одинаковые инструкции. Абсолютные операнды HIGHLOW и
+// фактические слоты vtable проверяются по конкретной компоновке.
+static const CountryReligionLayout countryReligionLayouts[] = {
+    { { 0xE3B3CC, 0x033BC0, "country_religion", false, true }, 0x033AA0, 0x034270,
+      { 0x077790, 0x03F2F0, 0x07A040 }, { 0x07C410 } },
+    { { 0xE3E3CC, 0x033E00, "country_religion", false, true }, 0x033CE0, 0x0344B0,
+      { 0x07AD28, 0x042630, 0x07D040 }, { 0x07F410 } },
 };
 static const BYTE countryReligionEvaluateBytes[] = {
     0x55,0x8B,0xEC,0x6A,0xFE,0x68,0x90,0x77,0x07,0x10,0x68,0xF0,0xF2,0x03,0x10,0x64,
@@ -666,23 +678,26 @@ static const unsigned countryReligionLookupRelocations[] = { 1 };
 // Полные тела квалифицированной сборки ядра; HIGHLOW исправляются по ASLR, а не игнорируются.
 // Другая компиляция отклоняется до повторного ревью этих двух функций чтения.
 template<size_t N, size_t M>
-static bool EventCheckCoreBytes(DWORD core, DWORD rva, const BYTE (&bytes)[N], const unsigned (&fixups)[M]) {
+static bool EventCheckCoreBytes(DWORD core, DWORD rva, const BYTE (&bytes)[N],
+                                const unsigned (&fixups)[M], const DWORD (&targets)[M]) {
     BYTE expected[N]; memcpy(expected, bytes, N);
-    for (unsigned at : fixups) {
+    for (size_t i = 0; i < M; ++i) {
+        unsigned at = fixups[i];
         if (at > N || N - at < sizeof(DWORD)) return false;
-        DWORD address = 0; memcpy(&address, expected + at, sizeof(address));
-        if (address < 0x10000000) return false;
-        address = core + (address - 0x10000000);
+        DWORD address = core + targets[i];
         memcpy(expected + at, &address, sizeof(address));
     }
     return EventCheckReadable(core + rva, N) && !memcmp((void*)(core + rva), expected, N);
 }
-static bool EventCheckCountryReligion(DWORD core, DWORD vtable) {
-    if (!core || !EventCheckReadable(vtable - 4, 17 * sizeof(DWORD)) ||
-        !EventCheckReadable(core + 0x7C410, 4) || Read(core + 0x7C410) != baseAddress ||
-        Read(vtable + 0x28) != core + 0x34270 ||
-        !EventCheckCoreBytes(core, 0x33BC0, countryReligionEvaluateBytes, countryReligionEvaluateRelocations) ||
-        !EventCheckCoreBytes(core, 0x33AA0, countryReligionLookupBytes, countryReligionLookupRelocations)) return false;
+static bool EventCheckCountryReligion(DWORD core, DWORD vtable, const CountryReligionLayout& layout) {
+    DWORD gameBaseSlot = core + layout.lookupTargets[0];
+    if (!EventCheckReadable(vtable - 4, 17 * sizeof(DWORD)) ||
+        !EventCheckReadable(gameBaseSlot, 4) || Read(gameBaseSlot) != baseAddress ||
+        Read(vtable + 0x18) != core + layout.type.evaluate || Read(vtable + 0x28) != core + layout.tooltip ||
+        !EventCheckCoreBytes(core, layout.type.evaluate, countryReligionEvaluateBytes,
+                             countryReligionEvaluateRelocations, layout.evaluateTargets) ||
+        !EventCheckCoreBytes(core, layout.lookup, countryReligionLookupBytes,
+                             countryReligionLookupRelocations, layout.lookupTargets)) return false;
     // CCore_ProvinceFlags клонирует CPopMajorityReligionTrigger, меняя только Evaluate/Tooltip.
     DWORD original = baseAddress + 0xA31F88;
     if (Read(vtable - 4) != Read(original - 4)) return false;
@@ -708,10 +723,13 @@ static const EventCheckTriggerType* EventCheckType(DWORD trigger) {
     if (!EventCheckReadable(trigger, 0x20)) return nullptr;
     DWORD vtable = Read(trigger);
     for (const auto& type : eventCheckTypes) {
-        DWORD image = type.core ? (DWORD)GetModuleHandleW(L"creatinecore.dll") : baseAddress;
-        if (image && vtable == image + type.vtable && EventCheckReadable(vtable, 0x1C) &&
-            Read(vtable + 0x18) == image + type.evaluate) return &type;
+        if (vtable == baseAddress + type.vtable && EventCheckReadable(vtable, 0x1C) &&
+            Read(vtable + 0x18) == baseAddress + type.evaluate) return &type;
     }
+    DWORD core = (DWORD)GetModuleHandleW(L"creatinecore.dll");
+    if (core) for (const auto& layout : countryReligionLayouts)
+        if (vtable == core + layout.type.vtable && EventCheckCountryReligion(core, vtable, layout))
+            return &layout.type;
     return nullptr;
 }
 static bool EventCheckQualifyTrigger(DWORD trigger, unsigned depth, unsigned& remaining, bool countryScope = false) {
@@ -719,8 +737,7 @@ static bool EventCheckQualifyTrigger(DWORD trigger, unsigned depth, unsigned& re
     --remaining;
     const EventCheckTriggerType* type = EventCheckType(trigger);
     if (!type) return false;
-    if (type->core && (!countryScope || !EventCheckCountryReligion(
-        (DWORD)GetModuleHandleW(L"creatinecore.dll"), Read(trigger)))) return false;
+    if (type->core && !countryScope) return false;
     // Квалифицирована только страновая ветка civilized, без запасного виртуального метода POP.
     if (type->vtable == 0xA31C40 && (!countryScope || *(BYTE*)(trigger + 0x1C) > 1)) return false;
     if (type->vtable == 0xA31F88 && !EventCheckReligionRegistry(trigger)) return false;

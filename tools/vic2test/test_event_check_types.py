@@ -70,28 +70,48 @@ class PredicateContracts(unittest.TestCase):
             relative = struct.unpack('<i', self.engine.read(call + 1, 4))[0]
             self.assertEqual(call + 5 + relative, constructor)
 
-    def test_core_full_bodies_relocations_and_vtable_install_match_built_dll(self):
-        path = ROOT / '.work/creatinecore/build/creatinecore.dll'
-        if not path.exists():
-            self.skipTest('Для проверки тела требуется собранное creatinecore.dll')
-        core = Image(path)
-        self.assertEqual((core.machine, core.base), (0x14c, 0x10000000))
-        for name, rva in [('countryReligionEvaluate', 0x33BC0), ('countryReligionLookup', 0x33AA0)]:
+    def check_country_religion_image(self, core):
+        # Запись обеих переопределённых функций в vtable во время установки.
+        layouts = re.findall(
+            r'\{ \{ (0x[0-9A-F]+), (0x[0-9A-F]+), "country_religion", false, true \}, '
+            r'(0x[0-9A-F]+), (0x[0-9A-F]+),\s*'
+            r'\{ ([0-9A-Fx, ]+) \}, \{ (0x[0-9A-F]+) \} \}', self.source)
+        installs = {0xE3B3CC: 0x34B5C, 0xE3E3CC: 0x34D9C}
+        self.assertEqual({int(row[0], 16) for row in layouts}, set(installs))
+        matches = []
+        for table, evaluate, lookup, tooltip, eval_targets, lookup_target in layouts:
+            table, evaluate, lookup, tooltip = (int(x, 16) for x in (table, evaluate, lookup, tooltip))
+            expected = (b'\xc7\x05' + struct.pack('<II', core.base + table + 0x18, core.base + evaluate)
+                        + b'\xc7\x05' + struct.pack('<II', core.base + table + 0x28, core.base + tooltip))
+            if core.read(installs[table], len(expected)) == expected:
+                matches.append((evaluate, lookup, [int(x, 16) for x in eval_targets.split(',')],
+                                [int(lookup_target, 16)]))
+        self.assertEqual(len(matches), 1, 'Неизвестная или неоднозначная реализация country_religion')
+        evaluate, lookup, eval_targets, lookup_targets = matches[0]
+        for name, rva, targets in [('countryReligionEvaluate', evaluate, eval_targets),
+                                   ('countryReligionLookup', lookup, lookup_targets)]:
             body = re.search(r'static const BYTE ' + name + r'Bytes\[\] = \{([^}]+)\};', self.source)
             fixups = re.search(r'static const unsigned ' + name + r'Relocations\[\] = \{([^}]+)\};', self.source)
-            expected = bytes(int(value, 16) for value in re.findall(r'0x([0-9A-F]+)', body.group(1)))
+            expected = bytearray(int(value, 16) for value in re.findall(r'0x([0-9A-F]+)', body.group(1)))
             offsets = [int(value) for value in re.findall(r'\d+', fixups.group(1))]
+            for offset, target in zip(offsets, targets, strict=True):
+                struct.pack_into('<I', expected, offset, core.base + target)
             self.assertEqual(core.read(rva, len(expected)), expected)
             self.assertEqual([at - rva for at in core.relocations if rva <= at < rva + len(expected)], offsets)
-        entry = re.search(r'\{ (0x[0-9A-F]+), (0x[0-9A-F]+), "country_religion", false, true \}', self.source)
-        table, evaluate = (int(value, 16) for value in entry.groups())
-        self.assertEqual(core.read(0x34B5C, 10), b'\xc7\x05' + struct.pack('<II', core.base + table + 0x18,
-                                                                                         core.base + evaluate))
-        self.assertEqual(core.read(0x34B66, 10), b'\xc7\x05' + struct.pack('<II', core.base + table + 0x28,
-                                                                                         core.base + 0x34270))
         call = evaluate + 0x44
         self.assertEqual(core.read(call, 1), b'\xe8')
-        self.assertEqual(call + 5 + struct.unpack('<i', core.read(call + 1, 4))[0], 0x33AA0)
+        self.assertEqual(call + 5 + struct.unpack('<i', core.read(call + 1, 4))[0], lookup)
+
+    def test_core_full_bodies_relocations_and_vtable_install_match_installed_and_built_dll(self):
+        paths = [ROOT / 'z_CreatineCore/creatinecore.dll']
+        built = ROOT / '.work/creatinecore/build/creatinecore.dll'
+        if built.exists():
+            paths.append(built)
+        for path in paths:
+            with self.subTest(path=path):
+                core = Image(path)
+                self.assertEqual((core.machine, core.base), (0x14c, 0x10000000))
+                self.check_country_religion_image(core)
 
 
 if __name__ == '__main__':

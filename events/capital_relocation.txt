@@ -1,0 +1,22 @@
+country_event = {
+    id = 3997220
+    title = "CC_CAPITAL_RELOCATION_TITLE"
+    desc = "CC_CAPITAL_RELOCATION_DESC"
+    picture = "greatpowers"
+
+    trigger = {
+        has_capital_relocation_candidate = yes
+    }
+
+    mean_time_to_happen = {
+        days = 183
+    }
+
+    immediate = {
+        relocate_capital_to_eligible_province = yes
+    }
+
+    option = {
+        name = "CC_CAPITAL_RELOCATION_ACCEPT"
+    }
+}

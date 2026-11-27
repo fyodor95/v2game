@@ -113,9 +113,12 @@ inline WorldSnapshot ReadWorld(DWORD base, bool qualification_mode = false) {
             throw std::runtime_error("GPC world reader: country technology state");
         if (technology_level < 0)
             throw std::runtime_error("GPC world reader: negative technology level");
+        std::int32_t rank = 0;
+        if (!OverallRank(pointer, &rank))
+            throw std::runtime_error("GPC world reader: общий ранг страны недоступен");
         const DWORD primary_pointer = Read32(pointer + 0xe64);
         gpc::Country country{id, exists, bool(gp), technology_level > 0,
-                             primary_pointer ? CultureID(primary_pointer, cultures) + 1 : 0, {}};
+                             primary_pointer ? CultureID(primary_pointer, cultures) + 1 : 0, rank, {}};
         // Признанные культуры не участвуют в механике: их связанный список
         // намеренно не читается, диагностическое поле снимка остаётся пустым.
         result.countries.push_back(std::move(country));

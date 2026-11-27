@@ -5,6 +5,7 @@ import io
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -15,6 +16,8 @@ import build as core_build
 
 
 RESOURCE_BYTES = {
+    'events/capital_relocation.txt': b'country_event = { id = 3997220 }\r\n',
+    'localisation/capital_relocation.csv': 'CC_CAPITAL_RELOCATION_TITLE;Перенос столицы;x\r\n'.encode('cp1251'),
     'interface/country_politics.gui': b'guiTypes = { windowType = { name = "country_politics" } }\r\n',
     'localisation/country_state_religion.csv': (
         'CC_STATE_RELIGION_catholic;Католицизм;;;;;;;;;;;;;x\r\n').encode('cp1251'),
@@ -408,6 +411,9 @@ class GpcArtifactTests(unittest.TestCase):
         api.write_bytes(b'fake build API')
         (tools / 'v2game.patch').write_bytes(b'fake local patch')
         (tools / 'religion.patch').write_bytes(b'fake religion patch')
+        (tools / 'capital.patch').write_bytes(b'fake capital patch')
+        (tools / 'capital').mkdir()
+        (tools / 'capital/relocation.cpp').write_bytes(b'fake relocation source')
         (tools / 'religion').mkdir()
         (tools / 'religion/native.cpp').write_bytes(b'fake native religion source')
         (tools / 'script_fixes.vcxproj').write_bytes(b'fake project')
@@ -430,6 +436,10 @@ class GpcArtifactTests(unittest.TestCase):
             'native.cpp': hashlib.sha256(b'fake native religion source').hexdigest()})
         self.assertEqual(aggregate['patches']['religion.patch'],
                          hashlib.sha256(b'fake religion patch').hexdigest())
+        self.assertEqual(aggregate['patches']['capital.patch'],
+                         hashlib.sha256(b'fake capital patch').hexdigest())
+        self.assertEqual(aggregate['capital_relocation_sources'], {
+            'relocation.cpp': hashlib.sha256(b'fake relocation source').hexdigest()})
         self.assertEqual(aggregate['artifacts']['ccore_great_power_culture_cores.dll']['sha256'],
                          hashlib.sha256(self.binary).hexdigest())
         self.assertEqual(aggregate['artifacts']['great_power_culture_cores.ini']['sha256'],
@@ -438,6 +448,30 @@ class GpcArtifactTests(unittest.TestCase):
             self.assertEqual((output / relative).read_bytes(), content)
             self.assertEqual(aggregate['artifacts'][relative], {
                 'sha256': hashlib.sha256(content).hexdigest(), 'bytes': len(content)})
+
+
+class PatchSeriesTests(unittest.TestCase):
+    def test_overlapping_patches_from_clean_partial_and_finished_trees(self):
+        with tempfile.TemporaryDirectory(prefix='vic2-patch-series-') as temporary:
+            root = Path(temporary)
+            tree = root / 'source'
+            tree.mkdir()
+            subprocess.run(['git', 'init', '--quiet'], cwd=tree, check=True)
+            subprocess.run(['git', 'config', 'core.autocrlf', 'false'], cwd=tree, check=True)
+            target = tree / 'factory.cpp'
+            patches = [root / 'first.patch', root / 'second.patch']
+            for patch_path, before, after in zip(patches, ['initial', 'intermediate'], ['intermediate', 'ready']):
+                patch_path.write_text(f'--- a/factory.cpp\n+++ b/factory.cpp\n'
+                                      f'@@ -1 +1 @@\n-{before}\n+{after}\n', encoding='ascii', newline='\n')
+            for initial in ('initial', 'intermediate', 'ready'):
+                with self.subTest(initial=initial):
+                    target.write_text(initial + '\n', encoding='ascii', newline='\n')
+                    core_build.apply_patch_series(tree, patches)
+                    self.assertEqual(target.read_text(encoding='ascii'), 'ready\n')
+            target.write_text('foreign change\n', encoding='ascii')
+            with self.assertRaises(subprocess.CalledProcessError):
+                core_build.apply_patch_series(tree, patches)
+            self.assertEqual(target.read_text(encoding='ascii'), 'foreign change\n')
 
 
 if __name__ == '__main__':

@@ -188,6 +188,7 @@ inline std::string Json(const gpc_world_reader::WorldSnapshot& snapshot,
         out << "{\"id\":" << country.id << ",\"tag\":"; Quoted(out, snapshot.tags.at(country.id));
         out << ",\"exists\":" << (country.exists ? "true" : "false")
             << ",\"great_power\":" << (country.great_power ? "true" : "false")
+            << ",\"overall_rank\":" << country.overall_rank
             << ",\"technology_researched\":" << (country.technology_researched ? "true" : "false")
             << ",\"primary_culture\":" << country.primary_culture << '}';
     }

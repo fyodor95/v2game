@@ -30,7 +30,9 @@ def main():
              'z_CreatineCore/dll_Submods/ccore_great_power_culture_cores.dll': 'ccore_great_power_culture_cores.dll',
              'z_CreatineCore/dll_Submods/ccore_state_religion_ui.dll': 'ccore_state_religion_ui.dll',
              'z_CreatineCore/great_power_culture_cores.ini': 'great_power_culture_cores.ini',
+             'events/capital_relocation.txt': 'events/capital_relocation.txt',
              'events/great_power_culture_cores.txt': 'events/great_power_culture_cores.txt',
+             'localisation/capital_relocation.csv': 'localisation/capital_relocation.csv',
              'localisation/great_power_culture_cores.csv': 'localisation/great_power_culture_cores.csv',
              'interface/country_politics.gui': 'interface/country_politics.gui',
              'localisation/country_state_religion.csv': 'localisation/country_state_religion.csv'}

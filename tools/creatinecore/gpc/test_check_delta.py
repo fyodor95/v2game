@@ -12,6 +12,7 @@ from save_oracle import preview
 class DeltaTests(unittest.TestCase):
     def setUp(self):
         self.before = {'ok': True, 'complete': True, 'great_powers': ['AUS', 'NGF'],
+                       'rank_source': 'script_rank_16',
                        'great_powers_source': 'explicit_qualified_tags', 'save_sha256': 'a' * 64,
                        'provinces': [{'id': 1, 'owner': 'ENG', 'cores': ['ENG']},
                                      {'id': 2, 'owner': 'CHI', 'cores': ['CHI']}],
@@ -97,9 +98,9 @@ class DeltaTests(unittest.TestCase):
         (root / 'technologies/culture.txt').write_text('nationalism_n_imperialism={year=1850}')
         north = 'south_german' if shared else 'north_german'
         pop = 'farmers={size=50 south_german=catholic} farmers={size=50 %s=catholic}' % north
-        source = ('AUS={primary_culture="south_german" technology={nationalism_n_imperialism={1 0}}}\n'
-                  'NGF={primary_culture="%s" technology={nationalism_n_imperialism={1 0}}}\n' % north +
-                  'ENG={primary_culture="south_german"}\n'
+        source = ('AUS={flags={vic2test_gpc_within_top16=yes} primary_culture="south_german" technology={nationalism_n_imperialism={1 0}}}\n'
+                  'NGF={flags={vic2test_gpc_within_top16=yes} primary_culture="%s" technology={nationalism_n_imperialism={1 0}}}\n' % north +
+                  'ENG={flags={vic2test_gpc_below_top16=yes} primary_culture="south_german"}\n'
                   '1={owner="ENG" core="ENG" %s}\n' % pop +
                   '2={owner="AUS"} 3={owner="NGF"}\n')
         saved = root / 'before.v2'

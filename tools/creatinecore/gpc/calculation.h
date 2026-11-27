@@ -26,9 +26,12 @@ struct Country {
     bool great_power;
     bool technology_researched;
     Id primary_culture;
+    std::int32_t overall_rank;
     // Диагностическое поле: расчёт не читает и не валидирует признанные культуры.
     std::vector<Id> accepted_cultures;
 };
+
+constexpr std::int32_t kProtectedOwnerRanks = 16;
 
 struct Province {
     Id id;
@@ -125,6 +128,7 @@ inline std::vector<CoreGrant> Calculate(const std::vector<Country>& countries,
         const auto owner = by_id.find(province.owner);
         if (owner == by_id.end() || !owner->second->exists)
             throw std::invalid_argument("Province owner does not exist");
+        if (owner->second->overall_rank <= kProtectedOwnerRanks) continue;
         std::set<Id> claimants;
         for (Id culture : dominant) {
             const auto matching = by_culture.find(culture);

@@ -119,9 +119,14 @@ inline Target CheckTarget(const World& world, const WorldSnapshot& snapshot, con
         !owner.index || owner.index != expected.owner || owner.index == grant.country)
         Fail("GPC native: указатель, ID или владелец целевой провинции изменились");
     Identity canonicalOwner = {};
-    ResolveCountry(world, snapshot, owner.index, &canonicalOwner);
-    if (canonicalOwner.tag != owner.tag || !SnapshotCountry(snapshot, owner.index).exists)
+    const DWORD ownerCountry = ResolveCountry(world, snapshot, owner.index, &canonicalOwner);
+    const auto& snapshotOwner = SnapshotCountry(snapshot, owner.index);
+    if (canonicalOwner.tag != owner.tag || !snapshotOwner.exists)
         Fail("GPC native: identity юридического владельца не согласована");
+    std::int32_t rank = 0;
+    if (snapshotOwner.overall_rank <= gpc::kProtectedOwnerRanks ||
+        !gpc_probe_native::OverallRank(ownerCountry, &rank) || rank <= gpc::kProtectedOwnerRanks)
+        Fail("GPC native: общий ранг юридического владельца не допускает выдачу корки");
     unsigned reverse = 0;
     if (!gpc_probe_native::CoreCount(world, target.province, grant.country, &target.present) ||
         !gpc_probe_native::ReverseCoreCount(world, target.country, grant.province, &reverse) ||

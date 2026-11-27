@@ -1,0 +1,66 @@
+diff --git a/Source/V2/V2/CCore_AssimilateBlock.cpp b/Source/V2/V2/CCore_AssimilateBlock.cpp
+--- a/Source/V2/V2/CCore_AssimilateBlock.cpp
++++ b/Source/V2/V2/CCore_AssimilateBlock.cpp
+@@ -1253,6 +1253,9 @@
+     if (CapturePrimaryCultureReligionEffect(self, edx, ctx, keyId, g_origEffectFactory))
+         return;
+ 
++    if (CaptureCapitalRelocationEffect(self, edx, ctx, keyId, g_origEffectFactory))
++        return;
++
+     if (CaptureUnitScriptEffect(self, edx, ctx, keyId, g_origEffectFactory))
+         return;
+ 
+diff --git a/Source/V2/V2/CCore_ProvinceFlags.cpp b/Source/V2/V2/CCore_ProvinceFlags.cpp
+--- a/Source/V2/V2/CCore_ProvinceFlags.cpp
++++ b/Source/V2/V2/CCore_ProvinceFlags.cpp
+@@ -578,6 +578,9 @@
+ 
+ static void __fastcall HookTriggerFactory(void* self, void* edx, void* ctx, int token)
+ {
++    if (CaptureCapitalRelocationTrigger(self, edx, ctx, token, g_realFactory))
++        return;
++
+     if (g_enableProvinceFlags && token == TOKEN_HAS_PROVINCE)
+     {
+         if (InterlockedIncrement(&g_seenTarget) <= 5)
+@@ -657,8 +660,6 @@
+ bool InstallProvinceTriggerExtensions(bool enableProvinceFlags, bool enableCountryReligion, bool enableUnitEnabled)
+ {
+     static const unsigned char SIG[6] = { 0x55, 0x8B, 0xEC, 0x83, 0xE4, 0xF8 };
+-    if (!enableProvinceFlags && !enableCountryReligion && !enableUnitEnabled)
+-        return true;
+ 
+     g_enableProvinceFlags = enableProvinceFlags;
+     g_enableCountryReligion = enableCountryReligion;
+diff --git a/Source/V2/V2/CCore_Shared.h b/Source/V2/V2/CCore_Shared.h
+--- a/Source/V2/V2/CCore_Shared.h
++++ b/Source/V2/V2/CCore_Shared.h
+@@ -28,6 +28,9 @@
+ bool InstallPrimaryCultureReligionEffect();
+ bool CapturePrimaryCultureReligionEffect(void* self, void* edx, void* ctx, int keyId,
+                                          tCoreEffectFactory originalFactory);
++bool PrepareCapitalRelocation();
++bool CaptureCapitalRelocationEffect(void* self, void* edx, void* ctx, int token, tCoreEffectFactory original);
++bool CaptureCapitalRelocationTrigger(void* self, void* edx, void* ctx, int token, tCoreEffectFactory original);
+ bool   InstallExtendedUnitRecruitmentRules();
+ 
+ bool   InitializeUnitLookup();
+diff --git a/Source/V2/V2/V2TechButton.cpp b/Source/V2/V2/V2TechButton.cpp
+--- a/Source/V2/V2/V2TechButton.cpp
++++ b/Source/V2/V2/V2TechButton.cpp
+@@ -23124,8 +23124,12 @@
+         Log("NewPopModifiers: включено=1 установлено=%d", modifiersOk ? 1 : 0);
+     }
+ 
+-    if (g_settings.fixProvinceFlags || g_settings.countryReligionTrigger)
+-        InstallProvinceTriggerExtensions(g_settings.fixProvinceFlags, g_settings.countryReligionTrigger, g_settings.countryReligionTrigger);
++    const bool triggerFactory = InstallProvinceTriggerExtensions(g_settings.fixProvinceFlags,
++        g_settings.countryReligionTrigger, g_settings.countryReligionTrigger);
++    const bool effectFactory = InstallEffectFactoryHook(false);
++    const bool capitalRelocation = triggerFactory && effectFactory && PrepareCapitalRelocation();
++    Log("CapitalRelocation: trigger_factory=%d effect_factory=%d prepared=%d",
++        (int)triggerFactory, (int)effectFactory, (int)capitalRelocation);
+ 
+     // Installed with the fix off too when DEBUG_LOG=1: the diagnostics show the vanilla behaviour.
+     if (g_settings.fixMemoryMissCrashes || V2_DebugLogEnabled())

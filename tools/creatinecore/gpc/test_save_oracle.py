@@ -27,9 +27,9 @@ class OracleTests(unittest.TestCase):
     def scenario(self, extra='', tech=True):
         researched = 'nationalism_n_imperialism={1 0.000}' if tech else ''
         return self.write('scenario.v2', '''date="1891.1.1"
-AAA={primary_culture="a" culture={"a" "b" "b"} technology={%s}}
-BBB={primary_culture="c" culture={"b"} technology={nationalism_n_imperialism={1 0}}}
-CCC={primary_culture="c" technology={}}
+AAA={flags={vic2test_gpc_within_top16=yes} primary_culture="a" culture={"a" "b" "b"} technology={%s}}
+BBB={flags={vic2test_gpc_within_top16=yes} primary_culture="c" culture={"b"} technology={nationalism_n_imperialism={1 0}}}
+CCC={flags={vic2test_gpc_below_top16=yes} primary_culture="c" technology={}}
 1={name="Проверка ё" owner="CCC" core="CCC" core="CCC"
  farmers={size=20 a=r} farmers={size=35 b=r}
  labourers={size=20 a=r} farmers={size=25 c=r}}
@@ -70,7 +70,7 @@ CCC={primary_culture="c" technology={}}
 
     def test_all_tied_cultures_grant_once(self):
         save = self.scenario('''
-DDD={primary_culture="c" technology={nationalism_n_imperialism={1 0}}}
+DDD={flags={vic2test_gpc_within_top16=yes} primary_culture="c" technology={nationalism_n_imperialism={1 0}}}
 8={owner="CCC" farmers={size=50 a=r} farmers={size=50 b=r} farmers={size=40 c=r}}
 9={owner="CCC" farmers={size=50 b=r} farmers={size=50 c=r}}
 10={owner="CCC" farmers={size=50 a=r} farmers={size=50 c=r}}
@@ -117,6 +117,23 @@ DDD={primary_culture="c" technology={nationalism_n_imperialism={1 0}}}
     def test_unknown_gp(self):
         with self.assertRaises(ValueError):
             preview(self.scenario(), self.root, ['ZZZ'])
+
+    def test_protected_owner_and_foreign_controller(self):
+        save = self.scenario('8={owner="BBB" controller="CCC" farmers={size=100 a=r} core="AAA"}'
+                             '9={owner="CCC" controller="BBB" farmers={size=100 a=r}}'
+                             '10={owner="BBB" controller="CCC" farmers={size=100 a=r}}')
+        result = preview(save, self.root, ['AAA'])
+        self.assertEqual(result['protected_owners'], ['AAA', 'BBB'])
+        self.assertEqual([p['province'] for p in result['additions']], [1, 9])
+        self.assertEqual(result['provinces'][7]['cores'], ['AAA'])
+
+    def test_missing_or_contradictory_rank_markers(self):
+        for markers in (b'', b'vic2test_gpc_below_top16=yes vic2test_gpc_within_top16=yes'):
+            with self.subTest(markers=markers):
+                save = self.scenario()
+                save.write_bytes(save.read_bytes().replace(b'vic2test_gpc_below_top16=yes', markers))
+                with self.assertRaises(ValueError):
+                    preview(save, self.root, ['AAA'])
 
     def test_malformed(self):
         for text in ('a={', 'a="broken', 'a=}', '}'):

@@ -2,6 +2,7 @@
 
 GP задаются явно: числовой great_nations в .v2 не интерпретируется без
 квалифицированного соответствия ID. При ничьей учитываются все крупнейшие культуры.
+Общий ранг владельца размечает тестовое событие 3997211 на той же игровой дате.
 Получатели определяются исключительно по основной культуре, без признанных.
 Парсер сохраняет повторные присваивания и элементы списков, но не форматирование.
 """
@@ -177,6 +178,17 @@ def province_data(number: int, block: Block, cultures, religions, poptypes):
             'population': dict(sorted(totals.items())), 'dominant_cultures': dominant}
 
 
+def owner_rank_markers(block: Block):
+    flags = block.single('flags', Block([]))
+    if not isinstance(flags, Block):
+        raise ValueError('Неверный блок страновых флагов')
+    within = flags.single('vic2test_gpc_within_top16', 'no')
+    below = flags.single('vic2test_gpc_below_top16', 'no')
+    if within not in ('yes', 'no') or below not in ('yes', 'no') or within == below == 'yes':
+        raise ValueError('Несогласованные отметки штатного rank = 16')
+    return None if within == below else below == 'yes'
+
+
 def preview(save: Path, game_root: Path, great_powers: list[str]):
     if not great_powers or len(set(great_powers)) != len(great_powers):
         raise ValueError("Нужен непустой список уникальных квалифицированных тегов GP")
@@ -223,13 +235,19 @@ def preview(save: Path, game_root: Path, great_powers: list[str]):
                     accepted_valid = False
             if primary is not None and primary not in cultures:
                 raise ValueError(f"Страна {entry.key}: неизвестная культура")
-            countries[entry.key] = {'primary_culture': primary, 'accepted_cultures': sorted(set(values)),
+            countries[entry.key] = {'primary_culture': primary, 'owner_below_top16': owner_rank_markers(entry.value),
+                                    'accepted_cultures': sorted(set(values)),
                                     'accepted_cultures_diagnostic_valid': accepted_valid,
                                     'technology_researched': researched(entry.value)}
     unknown = sorted(set(great_powers) - countries.keys())
     if unknown:
         raise ValueError(f"Не найдены страны GP: {unknown}")
     owners = {p['owner'] for p in provinces.values() if p['owner']}
+    for tag in sorted(owners):
+        if tag not in countries:
+            raise ValueError(f"Не найден юридический владелец {tag}")
+        if countries[tag]['owner_below_top16'] is None:
+            raise ValueError(f"Не определён ранг владельца {tag}: вызовите тестовое событие 3997211")
     for tag in sorted(set(great_powers)):
         countries[tag]['eligible'] = tag in owners and (
             not technology_present or countries[tag]['technology_researched'])
@@ -238,10 +256,10 @@ def preview(save: Path, game_root: Path, great_powers: list[str]):
     for p in sorted(provinces.values(), key=lambda p: p['id']):
         if not p['owner'] or not p['dominant_cultures']:
             continue
-        if p['owner'] not in countries:
-            raise ValueError(f"Не найден владелец провинции {p['id']}: {p['owner']}")
         if len(p['dominant_cultures']) > 1:
             ties.append({'province': p['id'], 'cultures': p['dominant_cultures']})
+        if not countries[p['owner']]['owner_below_top16']:
+            continue
         for tag in sorted(great_powers):
             c = countries[tag]
             if (c['eligible'] and p['owner'] != tag and tag not in p['cores'] and
@@ -250,6 +268,8 @@ def preview(save: Path, game_root: Path, great_powers: list[str]):
     return {'ok': True, 'complete': True, 'ties': ties,
             'save_sha256': hashlib.sha256(save.read_bytes()).hexdigest(), 'date': date,
             'great_powers_source': 'explicit_qualified_tags', 'great_powers': sorted(great_powers),
+            'rank_source': 'script_rank_16',
+            'protected_owners': sorted(tag for tag in owners if not countries[tag]['owner_below_top16']),
             'technology_present': technology_present,
             'countries': {tag: countries[tag] for tag in sorted(great_powers)},
             'provinces': sorted(provinces.values(), key=lambda p: p['id']), 'additions': additions}

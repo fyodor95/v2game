@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import tempfile
 import xml.etree.ElementTree as ET
 
 from extract_script_fixes import generate
@@ -21,7 +22,8 @@ GPC_RESOURCES = ("events/great_power_culture_cores.txt",
                  "localisation/great_power_culture_cores.csv")
 RELIGION_RESOURCES = ("interface/country_politics.gui",
                       "localisation/country_state_religion.csv")
-PATCHES = ("v2game.patch", "religion.patch")
+CAPITAL_RESOURCES = ("events/capital_relocation.txt", "localisation/capital_relocation.csv")
+PATCHES = ("v2game.patch", "religion.patch", "capital.patch")
 
 
 def run(*args: str, cwd: Path = ROOT) -> None:
@@ -38,14 +40,37 @@ def prepare() -> None:
     actual = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=UPSTREAM, text=True).strip()
     if actual != COMMIT:
         raise RuntimeError("Рабочее дерево исходников относится к другому коммиту")
-    for name in PATCHES:
-        patch = Path(__file__).with_name(name)
-        clean = subprocess.run(["git", "apply", "--check", str(patch)], cwd=UPSTREAM, capture_output=True)
-        if clean.returncode == 0:
-            run("git", "apply", str(patch), cwd=UPSTREAM)
-        else:
-            # Повторный запуск разрешён только для уже применённого патча.
-            run("git", "apply", "--reverse", "--check", str(patch), cwd=UPSTREAM)
+    apply_patch_series(UPSTREAM, [Path(__file__).with_name(name) for name in PATCHES])
+
+
+def apply_patch_series(tree: Path, patches: list[Path]) -> None:
+    # Поздний патч может менять контекст раннего. Снимать их для проверки
+    # можно только в копии. --git-dir сохраняет правила checkout и CRLF.
+    stats = subprocess.check_output(["git", "apply", "--numstat", "-z", *map(str, patches)], cwd=tree)
+    names = {os.fsdecode(row.split(b"\t", 2)[2]) for row in stats.split(b"\0") if row}
+    git_dir = subprocess.check_output(["git", "rev-parse", "--absolute-git-dir"], cwd=tree, text=True).strip()
+    with tempfile.TemporaryDirectory(prefix="vic2-upstream-patches-") as directory:
+        scratch = Path(directory)
+        for name in names:
+            target = scratch / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(tree / name, target)
+        apply = ["git", "--git-dir=" + git_dir, "--work-tree=" + directory, "apply"]
+        pending = []
+        found_applied = False
+        for patch in reversed(patches):
+            result = subprocess.run([*apply, "--reverse", str(patch)], cwd=scratch, capture_output=True)
+            if result.returncode == 0:
+                found_applied = True
+            elif found_applied:
+                raise RuntimeError("Локальные патчи upstream наложены в неожиданном порядке")
+            else:
+                pending.append(patch)
+        # Полная последовательность должна воспроизводиться до изменения upstream.
+        for patch in patches:
+            run(*apply, str(patch), cwd=scratch)
+    for patch in reversed(pending):
+        run("git", "apply", str(patch), cwd=tree)
 
 
 def msbuild_path() -> Path:
@@ -67,9 +92,10 @@ def core_project() -> Path:
         tree.getroot().remove(target)
     namespace = "{http://schemas.microsoft.com/developer/msbuild/2003}"
     group = ET.SubElement(tree.getroot(), namespace + "ItemGroup")
-    for name in ("calculation.cpp", "effect.cpp", "native.cpp"):
+    for name in ("capital/relocation.cpp", "religion/calculation.cpp",
+                 "religion/effect.cpp", "religion/native.cpp"):
         item = ET.SubElement(group, namespace + "ClCompile", {
-            "Include": str(Path(__file__).with_name("religion") / name)})
+            "Include": str(Path(__file__).parent / name)})
         ET.SubElement(item, namespace + "AdditionalOptions").text = "/utf-8 %(AdditionalOptions)"
     output = original.with_name("V2.v2game.vcxproj")
     tree.write(output, encoding="utf-8", xml_declaration=True)
@@ -137,15 +163,16 @@ def stage_gpc_resources(source: Path, destination: Path) -> dict:
     return stage_resources(source, destination, GPC_RESOURCES)
 
 
-def religion_sources() -> dict:
-    source = Path(__file__).with_name("religion")
+def module_sources(directory: str) -> dict:
+    source = Path(__file__).with_name(directory)
     return {path.name: hashlib.sha256(path.read_bytes()).hexdigest()
             for path in sorted(source.iterdir()) if path.is_file()}
 
 
 def build() -> None:
     prepare()
-    religion_inputs = religion_sources()
+    religion_inputs = module_sources("religion")
+    capital_inputs = module_sources("capital")
     BUILD.mkdir(exist_ok=True)
     tool = str(msbuild_path())
     projects = [(core_project(), "core"), (UPSTREAM / "Source/V2/V2/V2Proxy.vcxproj", "proxy"), (UPSTREAM / "Source/V2/V2/EventMusic.vcxproj", "music")]
@@ -168,12 +195,16 @@ def build() -> None:
     artifacts[ini.name] = {"sha256": hashlib.sha256(ini.read_bytes()).hexdigest(), "bytes": ini.stat().st_size}
     artifacts.update(stage_gpc_resources(ROOT, BUILD))
     artifacts.update(stage_resources(ROOT, BUILD, RELIGION_RESOURCES))
+    artifacts.update(stage_resources(ROOT, BUILD, CAPITAL_RESOURCES))
     record = {"upstream_url": URL, "upstream_commit": COMMIT, "patch_sha256": hashlib.sha256(Path(__file__).with_name("v2game.patch").read_bytes()).hexdigest(), "msbuild": tool, "configuration": "Release|Win32", "artifacts": artifacts, "great_power_culture_cores": gpc}
     record["patches"] = {name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
                          for name in PATCHES}
-    if religion_sources() != religion_inputs:
+    if module_sources("religion") != religion_inputs:
         raise RuntimeError("Исходники религии изменились во время сборки")
     record["state_religion_sources"] = religion_inputs
+    if module_sources("capital") != capital_inputs:
+        raise RuntimeError("Исходники переноса столицы изменились во время сборки")
+    record["capital_relocation_sources"] = capital_inputs
     (BUILD / "manifest.json").write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("Сборка завершена:", BUILD)
 

@@ -104,6 +104,8 @@ def compare_delta(before, after, *, require_no_remaining=False):
     if set(old_tags) != set(new_tags):
         raise ValueError('Наборы GP до и после различаются')
     for state in (before, after):
+        if state.get('rank_source') != 'script_rank_16':
+            raise ValueError('Нет независимого среза рангов владельцев по штатному rank = 16')
         if state.get('great_powers_source') != 'explicit_qualified_tags':
             raise ValueError('GP должны быть заданы квалифицированными тегами')
         if not isinstance(state.get('save_sha256'), str) or not re.fullmatch(r'[0-9a-fA-F]{64}', state['save_sha256']):

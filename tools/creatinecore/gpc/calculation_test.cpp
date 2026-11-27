@@ -31,6 +31,9 @@ static std::vector<CoreGrant> Reference(const std::vector<Country>& countries,
             (technology_present && !c.technology_researched)) continue;
         for (const auto& p : provinces) {
             if (!p.owner || p.owner == c.id || p.dominant_cultures.empty()) continue;
+            auto owner = std::find_if(countries.begin(), countries.end(),
+                [&](const Country& entry) { return entry.id == p.owner; });
+            if (owner == countries.end() || owner->overall_rank < 17) continue;
             bool accepted = false;
             for (Id dominant : p.dominant_cultures)
                 accepted = accepted || c.primary_culture == dominant;
@@ -46,11 +49,11 @@ static std::vector<CoreGrant> Reference(const std::vector<Country>& countries,
 
 static void Functional() {
     const std::vector<Country> countries = {
-        {3, true, true, true, 10, {10, 20, 20}},
-        {1, true, true, false, 20, {30}},
-        {2, true, false, true, 10, {}},
-        {4, false, true, true, 10, {}},
-        {5, true, true, true, 10, {}}
+        {3, true, true, true, 10, 19, {10, 20, 20}},
+        {1, true, true, false, 20, 17, {30}},
+        {2, true, false, true, 10, 18, {}},
+        {4, false, true, true, 10, 20, {}},
+        {5, true, true, true, 10, 21, {}}
     };
     auto provinces = std::vector<Province>{
         {9, 2, {10}, {}},       // primary, два получателя
@@ -140,7 +143,7 @@ static void RandomWorlds() {
         for (Id id = 1; id <= 12; ++id) {
             const bool exists = id == 1 || random() % 4 != 0;
             Country c{id, exists, random() % 2 != 0, random() % 2 != 0,
-                      static_cast<Id>(1 + random() % 7), {}};
+                      static_cast<Id>(1 + random() % 7), static_cast<int>(random() % 33), {}};
             for (unsigned n = random() % 10; n; --n)
                 c.accepted_cultures.push_back(static_cast<Id>(random() % 8));
             countries.push_back(c);
@@ -174,11 +177,11 @@ static void RandomWorlds() {
 
 static void AllLargestCultures() {
     const std::vector<Country> countries = {
-        {1, true, true, true, 10, {20}},
-        {2, true, true, true, 30, {20}},
-        {3, true, true, true, 20, {10}},
-        {4, true, true, true, 99, {}},
-        {5, true, false, true, 99, {}}
+        {1, true, true, true, 10, 17, {20}},
+        {2, true, true, true, 30, 18, {20}},
+        {3, true, true, true, 20, 19, {10}},
+        {4, true, true, true, 99, 20, {}},
+        {5, true, false, true, 99, 21, {}}
     };
     auto provinces = std::vector<Province>{
         {1, 5, {20, 10, 20}, {}},
@@ -212,9 +215,9 @@ static void AllLargestCultures() {
 
 static void PrimaryChangePreservesOldCores() {
     std::vector<Country> countries = {
-        {1, true, true, true, 10, {}},
-        {2, true, true, true, 20, {10}},
-        {3, true, false, true, 30, {}}
+        {1, true, true, true, 10, 17, {}},
+        {2, true, true, true, 20, 18, {10}},
+        {3, true, false, true, 30, 19, {}}
     };
     std::vector<Province> provinces = {{1, 3, {10}, {}}};
     const auto original = Calculate(countries, provinces, true);
@@ -230,9 +233,31 @@ static void PrimaryChangePreservesOldCores() {
             "Previously granted core survives primary culture change");
 }
 
+static void OwnerRankBoundary() {
+    std::vector<Country> countries = {
+        {1, true, true, true, 10, 1, {}},
+        {2, true, false, true, 20, 15, {}},
+        {3, true, false, true, 20, 16, {}},
+        {4, true, false, true, 20, 17, {}},
+        {5, true, false, true, 20, 0, {}}
+    };
+    std::vector<Province> provinces = {
+        {1, 2, {10}, {}}, {2, 3, {10}, {}}, {3, 4, {10, 20}, {}}, {4, 5, {10}, {}}
+    };
+    Require(Calculate(countries, provinces, true) == std::vector<CoreGrant>({{3, 1}}),
+            "Only owner ranked 17 admits a new core among 0/15/16/17");
+    provinces[2].cores.push_back(1);
+    provinces.push_back({5, 4, {10}, {}});
+    std::swap(countries[2].overall_rank, countries[3].overall_rank);
+    Require(Calculate(countries, provinces, true) == std::vector<CoreGrant>({{2, 1}}),
+            "Promotion protects new land; demotion exposes formerly protected land");
+    Require(provinces[2].cores == std::vector<Id>{1}, "Promotion preserves an existing core");
+}
+
 int main() {
     try {
         Functional();
+        OwnerRankBoundary();
         AllLargestCultures();
         PrimaryChangePreservesOldCores();
         RandomWorlds();

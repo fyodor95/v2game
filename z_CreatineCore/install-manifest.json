@@ -6,32 +6,32 @@
   "configuration": "Release|Win32",
   "artifacts": {
     "creatinecore.dll": {
-      "sha256": "73857f40e2b6cde65fe35efe61db6d3d82ff2af037136f5e099101d50f960068",
-      "bytes": 524800,
+      "sha256": "e39e0c5ab578eec095fae080167020390a01f331dac494548673590c0bebfb45",
+      "bytes": 540672,
       "machine": "x86"
     },
     "dinput8.dll": {
-      "sha256": "7dde89c94507975a9abebf54f0309f37e8eb25c486bc833fe4ce9d21fa4e2ac5",
+      "sha256": "6f45dfe9e409d6c23ef20861e9c407f11351d49dee0d378761362940429d975e",
       "bytes": 89088,
       "machine": "x86"
     },
     "eventmusic.dll": {
-      "sha256": "66644c0490085f97f8b0e9a7646881bcb2ba784c78566661798a0deac90e53ef",
+      "sha256": "0551cef73e0997ebbfdcc3bcae36915aa8a52aa9e6b3eba74e9e1b3c0c2e527a",
       "bytes": 610304,
       "machine": "x86"
     },
     "ccore_script_fixes.dll": {
-      "sha256": "0fd355e28515e4856c71f64fcabbdb0a7870c5ea496a3b16ddd839a361199b4c",
+      "sha256": "21f25b03e0f9287b300c8c09f934f5e1b4a7eb256f5757520c9afbe6f9452366",
       "bytes": 574464,
       "machine": "x86"
     },
     "ccore_great_power_culture_cores.dll": {
-      "sha256": "8de512225cf8c581fe547bd22644b75f7daf64bec28df71218d3644d609000c7",
-      "bytes": 289792,
+      "sha256": "735d3f4d0711e82344864ee175e301a2274fa210c03d7770ae4f0d367a6bc1d4",
+      "bytes": 290816,
       "machine": "x86"
     },
     "ccore_state_religion_ui.dll": {
-      "sha256": "2d01a87d835c0853e8f113b7fa74061028bb4c1adba7ece056dabef4ad58ad63",
+      "sha256": "771e53831ca762172c135cdc568add50784c84c1583414fb5176e1bf98195979",
       "bytes": 858112,
       "machine": "x86"
     },
@@ -54,42 +54,51 @@
     "localisation/country_state_religion.csv": {
       "sha256": "68cc55751e5e44eba3bf26a38572f3149dc75a67d3cebe4e18fc9bb54965af76",
       "bytes": 1083
+    },
+    "events/capital_relocation.txt": {
+      "sha256": "1b817df1a331357489065a3acde7b6b6245c6f562a6d231e2ea99500209cbcd3",
+      "bytes": 438
+    },
+    "localisation/capital_relocation.csv": {
+      "sha256": "661129e609a6bc41689c76fe7c0442c21c0003f74c94b4ed3c0cbefd4c73ef6d",
+      "bytes": 987
     }
   },
   "great_power_culture_cores": {
     "schema": 1,
     "machine": "x86",
     "expected_exe_sha256": "62d48c204364dd706584777c2e2b3c7ab3c5f1dd0170872554943575d53d6648",
-    "head": "a6bfdff7f9c470a282e980548acab44ea58e58c7",
+    "head": "3b0ea2a0ffc97356e9745c3e9f6526ac82d5aa68",
     "artifact": {
       "name": "ccore_great_power_culture_cores.dll",
-      "bytes": 289792,
-      "sha256": "8de512225cf8c581fe547bd22644b75f7daf64bec28df71218d3644d609000c7"
+      "bytes": 290816,
+      "sha256": "735d3f4d0711e82344864ee175e301a2274fa210c03d7770ae4f0d367a6bc1d4"
     },
     "sources": {
       "build_runtime.cmd": "ebaef52b2c2c21ffa07cd83f3c0a3a2495e36f64f6bb83421016ad7d4101de4d",
-      "calculation.h": "14e3a26018979f9d984ab61216018066285cb9b4c80fd77ec5041769ff5e187d",
+      "calculation.h": "a11cc1d1b6fe8e45ff12fa07526139777b51a5761d3d0ae583af0347aaec9b33",
       "debug_api.h": "0a832cf0df9e1bf65eb0f7f0c086bdb9daf7d8674b7ed098fcb62ef54303850d",
       "great_power_culture_cores.ini": "5cb968b815c63544f4a81928e55609795723b9e1442bff4a36bb1d2fb5fac359",
-      "native_operations.h": "99f90d2405611c75bcb6dae3228b0b695bc4629b9c159e7aea4ff893ea3d697e",
-      "native_probe.h": "14ae99302bd284891aa1c5fdb7c397079126011c42a1cbe236cc57c613934d48",
+      "native_operations.h": "0cf2589a7a1314127dc4097bd6f91610505edfc51dd0768334268f4c1d809b9e",
+      "native_probe.h": "a95a2b3f6b030b7f397d896f18a648bdbaacd86896e705a2b60ebb41fa9675a9",
       "notify_probe.h": "26c3c89f8ad18abd94fb4203c194bcc6bfa1ae8405f7f472909fb9854164474d",
       "phase_profile.h": "76e29cd514fce20f438605e2a1176db5b126ca4e4b8d919900c2a5e605e0d31e",
       "productionflag_adapter.h": "e0f02e91998cd3f43bdccdb9fa900082dded5cc8c52e5c6b16a0ff628a626bf4",
       "runtime.cpp": "057f476e1d5a88a597fc55b1c876cf9aa8b84081903e398d09ffdd7f7432ce08",
-      "runtime_debug.h": "2bbd02f9e865e09cf6abc0c34afba25f9494dd27ede421829d62b0cc11635842",
+      "runtime_debug.h": "92b1242a60cfcbafbb3b84f1a66bd38e67a1179ebb29fee12ca9e52fa73a4555",
       "runtime_status.h": "3f7d75e324c52ab0edd5cca4c4b75c5ecd86196f9f5b55a0e750216c0373c412",
       "scheduler.h": "f0bc0e0a083a26db9edb5504cb5b6a78b37c9542ab8d10d9ef1dd37cb094fe12",
       "seed_adapter.h": "8ac7adb46932c8734634d85a8e7704f3861a07e1ca6f7dddc566b9657262746d",
       "snapshot_probe.h": "3708c740b4d0d6bfe7bda9466c4b35e5820d3a5a1ad12eaf23caccbd2c3fec37",
       "state_probe.h": "d5f4e92ed48a658315d78685b9fc364cc8adf44e7aea6850fea9ef70377b91fc",
-      "world_reader.h": "183fc77ca01e505b893ff630169fb76da6d391b14c9ff97eab1acafc3e235884",
+      "world_reader.h": "acf0ac1b36cde0efc988c56c07d9cef1ad65d4b6b3f5274d739cb40a991ab018",
       "write_manifest.py": "085f7a90fba77941233e8a127a34041540dca35cc4916588af5dcc3421dc35db"
     }
   },
   "patches": {
     "v2game.patch": "ffe84a6fb2d09f71d5778377a7f20726ec291db8b30f8acf497fc89a9afc1ac7",
-    "religion.patch": "71fb4da75b28d29653e5f2937c8150b5d3ea2256d051a55b7ec6479739d93fc4"
+    "religion.patch": "71fb4da75b28d29653e5f2937c8150b5d3ea2256d051a55b7ec6479739d93fc4",
+    "capital.patch": "50029bc92396064a4b15fd1ab99ccd4e372fc5620bb21c24bb96f6e0fbf3cf43"
   },
   "state_religion_sources": {
     "build_native.py": "45f4ea7527d3a862642c9b2ecd0957289f933dd35abf068b7b9ca2f8a503ab86",
@@ -105,18 +114,23 @@
     "ui.cpp": "f81074ec2394333e051fac06a886abded147e11bb07bd2374bb1f1937a746344",
     "ui.vcxproj": "c7cea33536e4215d747555420520c85defa3281e48724a021c21635cb71d2886"
   },
+  "capital_relocation_sources": {
+    "relocation.cpp": "f1765b47bc25554a18f9ed877c5e2acc3950f2233cc8a8c10d5efb979be3976f"
+  },
   "installed": {
-    "dinput8.dll": "7dde89c94507975a9abebf54f0309f37e8eb25c486bc833fe4ce9d21fa4e2ac5",
-    "z_CreatineCore/creatinecore.dll": "73857f40e2b6cde65fe35efe61db6d3d82ff2af037136f5e099101d50f960068",
-    "z_CreatineCore/eventmusic.dll": "66644c0490085f97f8b0e9a7646881bcb2ba784c78566661798a0deac90e53ef",
-    "z_CreatineCore/dll_Submods/ccore_script_fixes.dll": "0fd355e28515e4856c71f64fcabbdb0a7870c5ea496a3b16ddd839a361199b4c",
-    "z_CreatineCore/dll_Submods/ccore_great_power_culture_cores.dll": "8de512225cf8c581fe547bd22644b75f7daf64bec28df71218d3644d609000c7",
-    "z_CreatineCore/dll_Submods/ccore_state_religion_ui.dll": "2d01a87d835c0853e8f113b7fa74061028bb4c1adba7ece056dabef4ad58ad63",
+    "dinput8.dll": "6f45dfe9e409d6c23ef20861e9c407f11351d49dee0d378761362940429d975e",
+    "z_CreatineCore/creatinecore.dll": "e39e0c5ab578eec095fae080167020390a01f331dac494548673590c0bebfb45",
+    "z_CreatineCore/eventmusic.dll": "0551cef73e0997ebbfdcc3bcae36915aa8a52aa9e6b3eba74e9e1b3c0c2e527a",
+    "z_CreatineCore/dll_Submods/ccore_script_fixes.dll": "21f25b03e0f9287b300c8c09f934f5e1b4a7eb256f5757520c9afbe6f9452366",
+    "z_CreatineCore/dll_Submods/ccore_great_power_culture_cores.dll": "735d3f4d0711e82344864ee175e301a2274fa210c03d7770ae4f0d367a6bc1d4",
+    "z_CreatineCore/dll_Submods/ccore_state_religion_ui.dll": "771e53831ca762172c135cdc568add50784c84c1583414fb5176e1bf98195979",
     "z_CreatineCore/great_power_culture_cores.ini": "40a024fcb47d56b1208c44839d675f433cdde9be8421ffae6fb07f2bb9a51769",
+    "events/capital_relocation.txt": "1b817df1a331357489065a3acde7b6b6245c6f562a6d231e2ea99500209cbcd3",
     "events/great_power_culture_cores.txt": "83c9e46505b1f7c15bac11d8ab6d931ae1d19d560a51da8aebc24852f52ff250",
+    "localisation/capital_relocation.csv": "661129e609a6bc41689c76fe7c0442c21c0003f74c94b4ed3c0cbefd4c73ef6d",
     "localisation/great_power_culture_cores.csv": "07f1a61900d080b43f81832d6ca7cbfe6f9df37fb312b270905880b44550a246",
     "interface/country_politics.gui": "5cada36b01f8ecdbe03f7ecccbdfb81fdd4aed2cdf831d35e75f9833c76b7a98",
     "localisation/country_state_religion.csv": "68cc55751e5e44eba3bf26a38572f3149dc75a67d3cebe4e18fc9bb54965af76",
-    "z_CreatineCore/creatinecore_settings.ini": "4d32e9c212ba638a07f440adca8ab091d121186ba03477af24584517a68f25a2"
+    "z_CreatineCore/creatinecore_settings.ini": "877f8c6f3c9141e068adca7ba460d992ff56505590e4ff6bd67c7d4128fa0a00"
   }
 }
