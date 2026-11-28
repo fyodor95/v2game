@@ -124,7 +124,19 @@ index 53efd12..98a5509 100644
      if (stayOk != 3)
          Log("ReserveStay: предупреждение - применено только %d из 3 патчей", stayOk);
      return true;
-@@ -22917,7 +22943,8 @@ static bool Install()
+@@ -18393,9 +18419,10 @@ __declspec(naked) static void TechMaintParseThunk()
+         call TechPrimaryAlias
+         add esp, 8
+         pop edx
+         pop ecx
+-        test eax, eax
++        // Результат bool находится в AL. Старшие биты EAX могут быть ненулевыми.
++        test al, al
+         jnz primary_done
+         mov eax, dword ptr [esp + 8]
+         cmp eax, 0x62D
+         jne orig
+@@ -22917,7 +22944,8 @@ static bool Install()
          // процесса) на MEM_IMAGE/MEM_MAPPED, где могли жить внутренние
          // данные видеодрайвера - в 2.60 это ограничение возвращено, снова
          // сканируем только MEM_PRIVATE, как в безотказных 2.55-2.57.
@@ -134,7 +146,7 @@ index 53efd12..98a5509 100644
      }
  
      if (g_settings.factoryAllowConstructionInColonial)
-@@ -23065,7 +23092,9 @@ static bool Install()
+@@ -23065,7 +23093,9 @@ static bool Install()
      // The country-scope effect has its own independent setting.
      if (g_settings.newCountryScopeEffects)
      {
@@ -145,7 +157,7 @@ index 53efd12..98a5509 100644
              InstallCreateSubstateConsoleCommand();
      }
      SubstateUiStatus::Install();
-@@ -23091,7 +23120,8 @@ static bool Install()
+@@ -23091,7 +23121,8 @@ static bool Install()
          ConfigureExtendedCountryPrimaryPopModifiers(g_settings.newPopModifiers);
          ConfigureExtendedCountryAcceptedPopModifiers(g_settings.newPopModifiers);
          ConfigureExtendedCountryColonialPopModifiers(g_settings.newPopModifiers);

@@ -1,12 +1,19 @@
 {
   "upstream_url": "https://github.com/artyom-kuznetsov/V2DLL_Victoria-2-Extension.git",
   "upstream_commit": "7d9f9df9b356096cde475ebd550fbb0102fa1042",
-  "patch_sha256": "ffe84a6fb2d09f71d5778377a7f20726ec291db8b30f8acf497fc89a9afc1ac7",
+  "patch_sha256": "2c862c7724ed09654115be4103c05492be5447f3257ae97bd7beea9049740af5",
   "msbuild": "C:\\Program Files\\Microsoft Visual Studio\\2026\\BuildTools\\MSBuild\\Current\\Bin\\MSBuild.exe",
   "configuration": "Release|Win32",
+  "core_binary_hotfix": {
+    "function": "TechMaintParseThunk",
+    "input_sha256": "e39e0c5ab578eec095fae080167020390a01f331dac494548673590c0bebfb45",
+    "file_offset": "0x1A5B6",
+    "before": "85 C0",
+    "after": "84 C0"
+  },
   "artifacts": {
     "creatinecore.dll": {
-      "sha256": "e39e0c5ab578eec095fae080167020390a01f331dac494548673590c0bebfb45",
+      "sha256": "9c87f7437a61497e5593235022c2602a66de64d08c3b90feedd0dc8db6f6c7fd",
       "bytes": 540672,
       "machine": "x86"
     },
@@ -119,7 +126,7 @@
   },
   "installed": {
     "dinput8.dll": "6f45dfe9e409d6c23ef20861e9c407f11351d49dee0d378761362940429d975e",
-    "z_CreatineCore/creatinecore.dll": "e39e0c5ab578eec095fae080167020390a01f331dac494548673590c0bebfb45",
+    "z_CreatineCore/creatinecore.dll": "9c87f7437a61497e5593235022c2602a66de64d08c3b90feedd0dc8db6f6c7fd",
     "z_CreatineCore/eventmusic.dll": "0551cef73e0997ebbfdcc3bcae36915aa8a52aa9e6b3eba74e9e1b3c0c2e527a",
     "z_CreatineCore/dll_Submods/ccore_script_fixes.dll": "21f25b03e0f9287b300c8c09f934f5e1b4a7eb256f5757520c9afbe6f9452366",
     "z_CreatineCore/dll_Submods/ccore_great_power_culture_cores.dll": "735d3f4d0711e82344864ee175e301a2274fa210c03d7770ae4f0d367a6bc1d4",
